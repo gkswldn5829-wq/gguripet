@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-7xVSuWcglp5JdVWsQQUkulYn37qqDyOA1IT0OqGVkR0='; style-src 'sha256-ZJpqO3MRLK5MU19d7RZTMrUPBbpnqGlKi/JgLALe0bA='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주도 사는 꾸리</title>
 <meta name="description" content="컴퓨터 화면에서 함께 지내는 고양이, 꾸리. 설치와 업데이트.">
@@ -12,174 +13,432 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://gkswldn5829-wq.github.io/gguripet/">
 <meta name="theme-color" content="#93B7D8">
 <link rel="icon" href="icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/title.woff2" crossorigin>
 <link rel="preload" as="image" href="jeju-day.webp">
+<link rel="preload" as="image" href="cat/gguri.webp">
 <style>
-  @font-face { font-family: 'Jeju Title'; src: url(fonts/title.woff2) format('woff2'); font-display: block; }
-  @font-face { font-family: 'Jeju Body'; src: url(fonts/body.woff2) format('woff2'); font-display: swap; }
-  * { box-sizing: border-box; margin: 0; }
-  html { -webkit-text-size-adjust: 100%; background: #10161F; scrollbar-width: thin; scrollbar-color: #8FA1B3 #D5E1EC; }
-  html:has(.late) { scrollbar-color: #4A5563 #10161F; }
-  body { font-family: 'Jeju Body', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; }
-  button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
-  img { display: block; }
-  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+@font-face{font-family:Jeju;src:url(fonts/title.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#162f34}
+main{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:linear-gradient(#99bada,#d6e4ee 67%);transition:background .6s,color .6s}
+.landscape{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,145svh);height:100%;z-index:-1}
+.photo{position:absolute;width:100%;height:100%;opacity:0;transition:opacity .65s}
+.day,[data-scene=dusk] .dusk,[data-scene=night] .night{opacity:1}
+main[data-scene=dusk]{background:linear-gradient(#b3bfdf,#aab6de 35%,#fbc5a2 70%)}
+main[data-scene=night]{background:linear-gradient(#060e21,#0b1833 60%);color:#fffaf0}
+button,a{cursor:pointer;touch-action:manipulation;color:inherit;border:none;background:none;padding:0;font:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.cat{cursor:default;position:absolute;left:69%;bottom:21.4%;width:min(29%,51svh);transform:translateX(-50%);transition:filter .65s}
+.cat img{display:block;width:100%;filter:sepia(.1) brightness(.96);user-select:none}
+.cat:before,.cat:after{content:"";position:absolute;bottom:-4%;left:-3%;width:105%;height:22%;background:radial-gradient(ellipse closest-side,#1a110bdb,#20120766 67%,transparent);transform:rotate(-1deg);z-index:-1}
+.cat:after{bottom:0;height:11%;left:8%;width:84%}
+[data-scene=dusk] .cat{filter:sepia(.22) brightness(.94)}
+[data-scene=night] .cat{filter:none}
+.brand{position:absolute;left:5%;top:5%;display:flex;align-items:center;gap:9px;font:bold 24px Georgia,serif;letter-spacing:-1.1px}
+.brand img{width:36px;height:auto;border-radius:23%}.filters{position:absolute}
+.copy{position:absolute;top:29%;left:10%}
+h1{font:400 min(5.35vw,9vh)/1.24 Jeju,serif;letter-spacing:-.055em;margin:0}
+h1 span{position:relative;display:inline-block}
+h1 svg{position:absolute;left:0;width:104%;bottom:-.08em;fill:#ee8129}
+p{font-size:clamp(16px,1.32vw,22px);letter-spacing:-.05em;margin:1.15em 0 1.9em;line-height:1.5}
+.action{display:inline-flex;align-items:center;gap:20px;padding:0 26px;height:56px;color:white;background:#153f3d;border-radius:36px;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.03em;transition:transform .2s,background .2s}
+.action:hover{transform:translateY(-2px);background:#0b5650}
+[data-scene=night] .action{background:#fff8ea;color:#162f34}
+svg{display:block}
+#next{font-size:14px;margin-top:12px;max-width:85vw;overflow-wrap:anywhere}
+footer{position:absolute;inset:auto 0 0;padding:9svh 5% 4svh;display:flex;align-items:center;justify-content:space-between;color:white;background:linear-gradient(transparent,#080d10a6);pointer-events:none}
+.place{display:flex;align-items:center;gap:9px;font:italic 18px Georgia,serif}
+.times{display:flex;gap:5px;pointer-events:auto}
+.times button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .25s}
+.times button:hover{background:#ffffff30}
+.times [aria-pressed=true]{background:#fffaf0;color:#223632}
+.times svg{width:23px;height:23px}
+@media(min-aspect-ratio:21/10){
+.landscape{height:112%;bottom:-5%}
+.copy{top:20%}
+}
+@media(max-aspect-ratio:6/5){
+.landscape{width:max(109svh,125%);height:63%;left:50%}
+.photo{left:-5%;mask-image:linear-gradient(transparent,#000 23%)}
+.cat{left:50%;width:min(35%,64vw);bottom:21%}
+.brand{top:4%;left:50%;transform:translateX(-50%);font-size:21px}
+.brand img{width:30px}
+.copy{top:15%;left:0;width:100%;text-align:center}
+h1{font-size:min(10.7vw,7.4svh)}
+p{margin:1em 0 1.45em;font-size:clamp(15px,3.8vw,20px)}
+.action{height:50px;font-size:15px}
+#next{margin:10px auto}
+footer{padding:6svh 5% 3svh}
+.place{font-size:15px}
+}
+@media(max-height:600px) and (min-aspect-ratio:6/5){
+main{min-height:360px}
+.brand{font-size:18px;top:3%}.brand img{width:26px}
+.copy{top:22%;left:7%}p{font-size:14px;margin:.7em 0 1em}
+.action{height:44px;font-size:14px}footer{padding-bottom:2vh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.actions{display:flex;gap:12px}
+:is(#update,#share){background:#ffffff80;color:#153f3d;box-shadow:inset 0 0 0 1px #153f3d88}
+:is(#update,#share):hover{background:#fffc}
+[data-scene=night] :is(#update,#share){color:white;background:#12263680;box-shadow:inset 0 0 0 1px #ffffffab}
+#next{display:table;background:#fffdf2ed;color:#163739;border-radius:8px;padding:7px 11px;font-size:13px}
+#next:empty{display:none}
+@media(max-aspect-ratio:6/5){.actions{justify-content:center}}
+@media(max-width:650px){.action{gap:10px;padding:0 17px}.actions{gap:9px}}
+#history{display:flex;align-items:center;gap:12px;margin-top:17px;padding:9px 15px;border-radius:30px;background:#fffdf0de;color:#153f3d;font-size:14px;letter-spacing:-.035em}
+#history:hover{background:white}
+#version{font-weight:600;border-right:1px solid #153f3d44;padding-right:12px}
+#notes{border:0;border-radius:22px;padding:0;background:#fffdf6;color:#193d39;width:min(440px,90vw);max-height:85svh;box-shadow:0 20px 80px #102d3833}
+#notes::backdrop{background:#10263266;backdrop-filter:blur(5px)}
+#notes article{padding:32px}
+#notes h2{font:normal 28px Georgia,serif;margin:0 0 8px}
+#notes button{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:26px}
+#notes time,#notes small{color:#526864;font-size:13px}
+#notes ul{border-top:1px solid #d9ded6;margin:20px 0;padding:18px 0 0 19px;line-height:1.65;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+#notes li{padding:4px 0}
+#notes li::marker{color:#e58121}
 
-  /* One place, seen three times. Scrolling lets the day go by. */
-  #day { height: 340svh; }
-  .view { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; --tall: max(100svh, 460px); }
-  .time { position: absolute; inset: 0; }
-  .time.dusk, .time.night { opacity: 0; }
-  /* (in a narrower window the bowl, at 89%, still has to be in the picture) */
-  .scene { --wide: max(100%, calc(var(--tall) * 1.7778)); position: absolute; bottom: 0; left: min(50% - var(--wide) / 2, 100% - var(--wide) * .89); width: var(--wide); aspect-ratio: 16 / 9; }
-  .scene > * { position: absolute; }
-  .photo { width: 100%; height: 100%; object-fit: cover; }
-
-  /* she and her things: placed on the stones, in the photograph's own measure */
-  .her { filter: var(--light, none); inset: 0; }
-  .her > * { position: absolute; }
-  .film { left: 45.6%; bottom: 14.6%; width: 23.4%; aspect-ratio: 416 / 614; pointer-events: none; user-select: none; }
-  .film.wide { width: 32.4%; aspect-ratio: 576 / 614; }
-  .film.asleep { left: 40.4%; bottom: 20.3%; width: 34.5%; aspect-ratio: 712 / 380; }
-  .shade { background: radial-gradient(closest-side, rgba(14, 10, 8, .62), rgba(14, 10, 8, .34) 55%, transparent); }
-  #touch { left: 49.4%; width: 15.4%; bottom: 22%; height: 45%; cursor: grab; }
-  #touch:active { cursor: grabbing; }
-  .thing img { width: 100%; height: auto; transition: transform .2s; }
-  .thing:hover img { transform: translateY(-6%); }
-  .thing.gone img { visibility: hidden; }
-  .fish { left: 69.5%; width: 7.4%; bottom: 21.7%; }
-  .bowl { left: 80.4%; width: 6.6%; bottom: 21.3%; }
-
-  .name { position: absolute; z-index: 2; left: clamp(26px, 6.2vw, 120px); top: clamp(40px, 11svh, 120px); color: #26282B; transition: color .8s; }
-  h1 { font-family: 'Jeju Title', 'Batang', serif; font-weight: 400; font-size: clamp(38px, 4.5vw, 78px); line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; }
-  .go { display: inline-block; margin-top: clamp(22px, 3.2svh, 36px); padding: 14px 30px 12px; border-radius: 99px; background: #26282B; color: #fff; font-size: 16px; line-height: 1.4; text-decoration: none; transition: background-color .8s, color .8s, opacity .2s; }
-  .go:hover { opacity: .84; }
-  .late .name { color: #fff; }
-  .late .go { background: #fff; color: #26282B; }
-  #next { margin-top: 18px; font-size: 14.5px; line-height: 1.75; }
-  #next a { color: inherit; text-underline-offset: 4px; }
-
-  @media (max-aspect-ratio: 1/1) {
-    .view { --tall: 74svh; }
-    .scene { width: auto; height: var(--tall); left: 0; transform: translateX(calc(50vw - 63%)); }
-    .time .photo { -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
-    .time.noon { background: linear-gradient(#9DBCDB, #BCD0E3 45%); }
-    .time.dusk { background: linear-gradient(#93A8C4, #B4BFD0 45%); }
-    .time.night { background: linear-gradient(#0C131D, #17202B 45%); }
-    .name { top: clamp(44px, 8.5svh, 90px); }
-    h1 { font-size: clamp(38px, 11.2vw, 84px); }
-    .film.asleep { left: 41.8%; }
-    .fish { left: 66.4%; width: 6.8%; }
-    .bowl { left: 74.8%; width: 6.2%; }
-    .shade.f { left: 65.8% !important; } .shade.b { left: 74.2% !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media(max-aspect-ratio:6/5){#history{margin:12px auto 0;font-size:13px}}
+@media(max-height:520px){#history{margin-top:7px;font-size:12px}#next{position:fixed;top:0;left:50%;transform:translateX(-50%)}}
+.wind{opacity:1;pointer-events:none}
+#next input{display:block;background:white;color:#123937;border:1px solid #abc;width:min(72vw,330px);font-size:16px;margin:6px 0;padding:6px}
+@media(max-width:360px){.action{font-size:14px;padding:0 12px;gap:6px}}
+.cat img{transition:filter .65s}
+.cat .lit{position:absolute;inset:0;opacity:0;transition:opacity .65s;mask-image:linear-gradient(140deg,#000 20%,#0006 58%,transparent 85%)}
+[data-scene=night] .cat img:first-child{filter:url(#moonlight)}
+[data-scene=night] .cat .lit{opacity:.92;filter:brightness(.96) saturate(.84)}
+[data-scene=dusk] .cat .lit{opacity:.8;filter:sepia(.45) brightness(1.08)}
+@media(max-width:360px){.copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main id="day">
-  <div class="view" id="view">
-    <div class="time noon"><div class="scene"><img class="photo" src="jeju-day.webp" alt="바다가 보이는 제주 돌담과 귤나무"></div></div>
-    <div class="time dusk" id="dusk"><div class="scene"><img class="photo" src="jeju-dusk.webp" alt=""></div></div>
-    <div class="time night" id="night"><div class="scene"><img class="photo" src="jeju-night.webp" alt=""></div></div>
-
-    <div class="scene"><div class="her" id="her">
-      <div class="shade" id="under" style="left:48%;width:19%;bottom:21.2%;height:4.6%"></div>
-      <div class="shade f" style="left:69%;width:8.6%;bottom:20.9%;height:2.6%"></div>
-      <div class="shade b" style="left:79.8%;width:8%;bottom:20.5%;height:2.8%"></div>
-      <button class="thing fish" data-play="treat" aria-label="간식 주기"><img src="fish.webp" alt=""></button>
-      <button class="thing bowl" data-play="water" aria-label="물 주기"><img src="water_bowl.webp" alt=""></button>
-      <img class="film" src="cat/still.png" alt="돌담 위에 앉아 있는 삼색 고양이 꾸리">
-      <button id="touch" aria-label="꾸리 쓰다듬기"></button>
-    </div></div>
-
-    <div class="name">
-      <h1>제주도 사는 꾸리</h1>
-      <a class="go" id="go" href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">데려오기</a>
-      <p id="next" role="status"></p>
-    </div>
-  </div>
+<svg width="0" height="0" class="filters" aria-hidden="true"><filter id="moonlight" color-interpolation-filters="sRGB"><feColorMatrix values=".54 0 0 0 0  0 .64 0 0 0  0 0 .83 0 0  0 0 0 1 0"/></filter></svg>
+<main data-scene="day">
+<img hidden id="foreground" src="jeju-day.webp" alt=""><img hidden id="coast" src="coast.png" alt="">
+<div class="landscape">
+ <img class="photo day" src="coast-day.webp" alt="제주 바다와 귤나무가 보이는 돌담" fetchpriority="high">
+ <img class="photo dusk" src="coast-dusk.webp" alt="" fetchpriority="low">
+ <img class="photo night" src="coast-night.webp" alt="" fetchpriority="low">
+ <button class="cat" aria-label="꾸리 울음소리 듣기"><img src="cat/gguri.webp" alt="앞발을 모은 삼색 고양이 꾸리" draggable="false"><img class="lit" src="cat/gguri.webp" alt="" draggable="false"></button>
+</div>
+<div class="brand"><img src="icon.png" width="36" height="36" alt="">Gguri Pet</div>
+<section class="copy">
+<h1>제주도 사는 <span>꾸리<svg viewBox="0 0 154 13" aria-hidden="true"><path d="M1 9Q65 -5 151 4Q156 7 149 8Q86 5 7 12Z"/></svg></span></h1>
+<p>Windows 64비트 바탕화면에서 함께 지내는 삼색 고양이</p>
+<div class="actions"><a class="action" id="go" href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe"><span>다운로드</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="action" id="update" href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">업데이트
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg></a></div>
+<button id="history" aria-haspopup="dialog" aria-controls="notes"><span id="version">버전 확인 중</span>업데이트 내역 <span aria-hidden="true">›</span></button>
+<div id="next" role="status"></div>
+</section>
+<footer>
+<div class="place"><svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 15 4 10a8 8 0 1 1 16 0q0 5-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Jeju Island</div>
+<div class="times" role="group" aria-label="제주의 시간대">
+<button data-time="day" aria-label="낮" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button data-time="dusk" aria-label="노을" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M2 16h20M6 20h12M6 16a6 6 0 0 1 12 0M12 4v2M4 8l1.5 1.5M20 8l-1.5 1.5"/></svg></button>
+<button data-time="night" aria-label="밤" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg></button>
+</div>
+</footer>
 </main>
-
+<dialog id="notes" aria-labelledby="title"><article>
+<button aria-label="닫기" autofocus>×</button>
+<h2 id="title">업데이트 내역</h2><time></time>
+<ul></ul><small></small>
+</article></dialog>
 <script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const her = $('her'), touch = $('touch'), things = [...document.querySelectorAll('[data-play]')];
-
-  /* ---- her films: a fresh address each time makes the film start at its first picture ---- */
-  const LONG = { treat: 8400, water: 8000, pet: 4900, call: 4450, turn: 4720, round: 4170 };
-  const SHAPE = { turn: 'wide', back: 'wide', round: 'wide', sleep: 'asleep' };
-  const got = {}, meow = new Audio('cat/meow.mp3'); meow.preload = 'none'; meow.volume = .45;
-  let film = her.querySelector('.film'), turn = 0, timer = 0, says = [], address = null;
-  const get = (n) => got[n] || (got[n] = fetch('cat/' + n + '.webp').then((r) => { if (!r.ok) throw 0; return r.blob(); }).catch((e) => { delete got[n]; throw e; }));
-  const show = async (n, my) => {
-    const url = URL.createObjectURL(await get(n)), next = new Image();
-    next.className = 'film ' + (SHAPE[n] || ''); next.alt = film.alt; next.src = url;
-    try { await next.decode(); } catch (e) {}
-    if (my !== turn) { URL.revokeObjectURL(url); return false; }
-    film.replaceWith(next); film = next;
-    $('under').style.cssText = n === 'sleep' ? 'left:41%;width:33%;bottom:19.6%;height:4.6%' : 'left:48%;width:19%;bottom:21.2%;height:4.6%';
-    if (address) setTimeout(URL.revokeObjectURL, 1000, address);
-    address = url; return true;
-  };
-  const start = () => { clearTimeout(timer); says.forEach(clearTimeout); meow.pause(); things.forEach((t) => t.classList.remove('gone')); return ++turn; };
-  const rest = (at) => { const my = start(); return show({ day: 'sit', dusk: 'back', night: 'sleep' }[at], my).catch(() => {}); };
-  const once = async (n) => {
-    const my = start(), from = now;
-    if (n === 'call') meow.load();
-    try {
-      if (!await show(n, my)) return;
-      things.forEach((t) => t.classList.toggle('gone', t.dataset.play === n));
-      timer = setTimeout(() => rest(now), LONG[n]);
-      if (n === 'call') says = [585, 2700].map((ms) => setTimeout(() => { meow.currentTime = 0; meow.play().catch(() => {}); }, ms));
-    } catch (e) { if (my === turn) rest(from); }
-  };
-
-  /* ---- the day goes by ---- */
-  let now = 'day';
-  const go = (at) => {
-    if (at === now) return;
-    const was = now; now = at;
-    $('view').classList.toggle('late', at === 'night');
-    if (was === 'day' && at === 'dusk') once('turn');       // she turns round to watch the sun go down
-    else if (was === 'dusk' && at === 'day') once('round');
-    else rest(at);
-  };
-  const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const mix = (a, b, t) => a + (b - a) * t;
-  const pass = () => {
-    const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const d = ease(.06, .42, p), n = ease(.58, .94, p);
-    $('dusk').style.opacity = d; $('night').style.opacity = n;
-    const v = (day, dusk, night) => mix(mix(day, dusk, d), night, n).toFixed(3);
-    her.style.setProperty('--light', d ? `brightness(${v(1, .9, .56)}) sepia(${v(0, .16, .12)}) saturate(${v(1, 1.08, .95)})` : 'none');
-    go(p < .24 ? 'day' : p < .76 ? 'dusk' : 'night');
-  };
-  addEventListener('scroll', pass, { passive: true }); addEventListener('resize', pass);
-
-  things.forEach((t) => t.addEventListener('click', () => { if (now === 'day') once(t.dataset.play); }));
-  let strokes = 0;
-  touch.addEventListener('click', () => { if (now === 'day') once(strokes++ % 2 ? 'call' : 'pet'); });
-  if (!calm) rest('day');
-  pass();
-  addEventListener('load', () => setTimeout(() => ['turn', 'back', 'sleep', 'round', 'pet', 'treat', 'water', 'call'].slice(0, matchMedia('(pointer: coarse)').matches ? 4 : 8).reduce((q, n) => q.then(() => get(n)).catch(() => {}), Promise.resolve()), 800));
-
-  /* ---- the button: on a Windows computer it fetches the file, elsewhere it passes the address on ---- */
-  const a = $('go'), windows = /Windows NT/.test(navigator.userAgent), phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-  if (windows) a.addEventListener('click', () => { $('next').innerHTML = '받은 파일을 여세요.<br>파란 창이 뜨면 추가 정보, 실행을 누르세요.'; });
-  else {
-    a.textContent = phone ? '컴퓨터로 보내기' : '주소 복사하기';
-    a.addEventListener('click', async (e) => {
-      e.preventDefault();
-      const url = location.href.split(/[?#]/)[0];
-      if (phone && navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (err) { if (err.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(url); a.textContent = '복사했어요'; } catch (err) { $('next').textContent = url.replace('https://', ''); }
-    });
+const times=document.querySelectorAll('[data-time]');
+for(const button of times) button.onclick=()=>{
+ document.querySelector('main').dataset.scene=button.dataset.time;
+ for(const item of times) item.setAttribute('aria-pressed',item===button);
+};
+const voice=new Audio('cat/meow.mp3');
+document.querySelector('.cat').onclick=()=>voice.play().catch(()=>{});
+const update=document.querySelector('#update'), link=document.querySelector('#go'), statusLine=document.querySelector('#next');
+const mobile=navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent);
+if(!mobile&&/Windows NT/.test(navigator.userAgent)){
+ update.onclick=()=>statusLine.textContent='GguriPet-Setup.exe를 열면 기존 설정을 유지하며 업데이트해요.';
+ link.onclick=()=>statusLine.textContent='다운로드가 끝나면 GguriPet-Setup.exe를 열어 주세요.';
+}else{
+ const url='https://gkswldn5829-wq.github.io/gguripet/';
+ const actions=document.querySelector('.actions');
+ actions.replaceChildren();
+ function addAction(id,title,path){
+  const btn=document.createElement('button');
+  btn.className='action';btn.id=id;
+  btn.textContent=title;
+  const icon=link.querySelector('svg').cloneNode(true);
+  icon.querySelector('path').setAttribute('d',path);
+  btn.append(icon);actions.append(btn);
+  return btn;
+ }
+ const copy=addAction('copy','PC용 링크 복사','M9 9h11v12H9zM5 15H3V3h11v2');
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(url);
+   statusLine.textContent='링크를 복사했어요. Windows PC에서 열어 주세요.';
+  }catch{
+   const input=document.createElement('input');
+   input.value=url;input.readOnly=true;
+   input.setAttribute('aria-label','PC용 홈페이지 주소');
+   statusLine.textContent='아래 주소를 길게 눌러 복사하세요.';
+   statusLine.append(input);input.focus();input.select();
+   input.onclick=()=>input.select();
   }
-})();
+ };
+ if(navigator.share){
+  const share=addAction('share','공유하기','M12 15V3m-5 5 5-5 5 5M4 12v8h16v-8');
+  share.onclick=async()=>{
+   try{await navigator.share({title:document.title,url})}
+   catch(e){if(e.name!=='AbortError')statusLine.textContent='PC용 링크 복사를 이용해 주세요.'}
+  };
+ }
+}
+const latest='https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest';
+const notes=document.querySelector('#notes');
+const label=document.querySelector('#version');
+const savedKey='gguri-release-v1';
+const fallback={tag_name:'v1.2.7',published_at:'2026-12-22T08:40:37Z',body:'- 더 작게도, 더 크게도 만들 수 있어요\n- 간식과 물그릇이 진짜처럼 보여요\n- 하루가 다양해져서 같은 행동을 덜 되풀이해요\n- 누우면 배를 바닥에 붙이고 앞발은 작업표시줄에 걸쳐요\n- 털 가장자리가 깨끗해졌어요'};
+function showRelease(release,verified){
+ const version=release.tag_name;
+ const date=new Date(release.published_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
+ label.textContent=(verified?'최신 버전 ':'최근 확인 ')+version;
+ notes.querySelector('h2').textContent=version+' 업데이트';
+ notes.querySelector('time').textContent=date+' 공개';
+ const list=notes.querySelector('ul');
+ list.replaceChildren();
+ for(const line of String(release.body||'').slice(0,16000).split(/\r?\n/)){
+  const text=line.trim().replace(/^[-*+]\s+|^#+\s+/,'').replace(/\*\*|`/g,'');
+  if(!text||text.startsWith('설치와 업데이트는 https://gkswldn5829-wq.github.io/'))continue;
+  const item=document.createElement('li');
+  item.textContent=text;
+  list.append(item);
+ }
+ notes.querySelector('small').textContent=verified?'':'최신 정보를 불러오지 못해 마지막 확인 내용을 표시합니다.';
+
+}
+let cached=fallback,lastCheck=0;
+try{const saved=JSON.parse(localStorage.getItem(savedKey));if(typeof saved?.tag_name==='string'&&Number.isFinite(Date.parse(saved.published_at)))cached=saved}catch{}
+async function refresh(){
+ if(Date.now()-lastCheck<300000)return;
+ lastCheck=Date.now();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),6500);
+ try{
+  const response=await fetch(latest,{cache:'no-cache',signal:controller.signal});
+  if(!response.ok)throw Error();
+  const {tag_name,published_at,body}=await response.json();
+  if(typeof tag_name!=='string'||!/^v?\d+\.\d+\.\d+([+-][a-zA-Z0-9.-]+)?$/.test(tag_name)||!Number.isFinite(Date.parse(published_at))||!(body==null||typeof body==='string'))throw Error();
+  cached={tag_name,published_at,body};
+  showRelease(cached,true);
+  try{localStorage.setItem(savedKey,JSON.stringify(cached))}catch{}
+ }catch{showRelease(cached,false)}
+ finally{clearTimeout(timeout)}
+}
+showRelease(cached,false);
+refresh();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+document.querySelector('#history').onclick=()=>{refresh();notes.showModal()};
+notes.querySelector('button').onclick=()=>notes.close();
+notes.onclick=e=>{if(e.target===notes)notes.close()};
+// Use the photograph's UV coordinates so the horizon and the stone wall stay still.
+const landscape=document.querySelector('.landscape');
+const canvas=document.createElement('canvas');
+canvas.hidden=true;canvas.className='photo wind';
+canvas.setAttribute('aria-hidden','true');
+landscape.insertBefore(canvas,document.querySelector('.cat'));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+async function breeze(){
+ const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
+ if(!gl)return;
+ const program=gl.createProgram();
+ function shader(type,code){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,code);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
+ }
+ shader(gl.VERTEX_SHADER,`attribute vec2 point;
+ varying vec2 uv;
+ void main(){uv=vec2(point.x,-point.y)*.5+.5;gl_Position=vec4(point,0.,1.);}`);
+ shader(gl.FRAGMENT_SHADER,`precision highp float;
+ varying vec2 uv;
+ uniform float t;
+ uniform sampler2D daylight,coast;
+ uniform vec3 weights;
+
+ uniform vec2 aspect;
+ vec3 original(vec2 p){
+  vec3 c=texture2D(daylight,p).rgb;
+  float l=dot(c,vec3(.27,.6,.13));
+  vec3 dusk=c*vec3(1.03,.68,.49)+vec3(.105,.045,.07)*l;
+  vec3 night=c*vec3(.34,.4,.54)+l*vec3(.04,.10,.16);
+  return c*weights.x+dusk*weights.y+night*weights.z;
+ }
+ float hash(vec2 p){
+  vec3 v=fract(p.xyx*vec3(.1031,.1030,.0973));
+  v+=dot(v,v.yzx+33.33);
+  return fract((v.x+v.y)*v.z);
+ }
+ float stars(vec2 p){
+  vec2 grid=p*46.;
+  vec2 id=floor(grid);
+  float seed=hash(id);
+  float radius=length(fract(grid)-.2-.6*vec2(hash(id+7.),hash(id+53.)));
+  return smoothstep(.88,1.,seed)*(1.-smoothstep(.006,.079,radius));
+ }
+ vec3 skyLight(vec2 p,vec3 blue){
+  float h=clamp(p.y/.597,0.,1.);
+  float haze=smoothstep(.77,1.,h);
+  float clouds=smoothstep(.02,.36,blue.r-(.52+.46*pow(h,1.6))*blue.b);
+  float island=smoothstep(.81,.84,p.x)*smoothstep(.53,.563,p.y)*smoothstep(.08,.24,blue.b-blue.r);
+  vec3 dusk=mix(vec3(.40,.51,.73),vec3(1.,.69,.60),smoothstep(.06,.78,h));
+  dusk=mix(dusk,vec3(1.,.52,.26),haze);
+  dusk=mix(dusk,mix(vec3(.99,.75,.77),vec3(1.,.72,.49),h)*(.14+.88*blue.r),clouds);
+  float sun=length((p-vec2(.486,.54))*aspect);
+  dusk+=vec3(.35,.44,.21)*exp(-sun*7.)+vec3(.55,.47,.30)*exp(-sun*26.);
+  dusk=mix(dusk,vec3(1.,1.,.89),1.-smoothstep(.026,.028,sun));
+  dusk=mix(dusk,vec3(.37,.225,.27),island);
+  vec3 night=mix(vec3(.027,.068,.161),vec3(.166,.265,.409),h*h);
+  night+=vec3(.12,.141,.175)*clouds*blue.r;
+  night+=vec3(.85,.91,1.)*stars(p*aspect)*(1.-clouds)*(1.-haze);
+  vec2 m=(p-vec2(.485,.218))*aspect;
+  float moon=length(m);
+  night+=vec3(.24,.32,.46)*exp(-moon*15.);
+  float disk=1.-smoothstep(.031,.033,moon);
+  night=mix(night,vec3(.98,.97,.88)-.073*hash(floor(m*200.)),disk);
+  night=mix(night,vec3(.044,.082,.145),island);
+  return (blue*.95+.04)*weights.x+dusk*weights.y+night*weights.z;
+ }
+ // Two overlapping intervals carry the crests shoreward without rewinding.
+ vec3 wave(vec2 p,float phase,float depth){
+  float travel=(phase-.5)*depth;
+  p.y-=travel*.061;
+  p.x-=travel*.019;
+  float swell=sin(p.y*104.-t*2.3+3.*sin(7.*p.x+t*.44));
+  float chop=sin(p.y*257.+p.x*68.-t*3.8+swell*2.);
+  p.y+=depth*(.0035*swell+.0018*chop);
+  p.x+=depth*.0028*chop;
+  vec3 tex=texture2D(coast,p).rgb;
+  float glint=sin(p.x*257.+p.y*412.-t*5.+chop*2.);
+  return tex*(1.+depth*(.08*swell+.045*chop))+
+     .28*smoothstep(.86,1.,glint)*smoothstep(.52,.85,tex.g)*depth;
+ }
+ void main(){
+  float x=uv.x,y=uv.y;
+  if(y>.78){gl_FragColor=vec4(original(uv),1.);return;}
+  vec3 color;
+  if(y<.597){
+   // Drift high clouds independently of the distant island and horizon.
+   float altitude=1.-smoothstep(.45,.56,y);
+   float drift=.038*sin(.049*t)+.011*sin(.091*t);
+   vec2 sky=vec2(mix(x,.05+x*.9-drift,altitude),y*1.165);
+   vec3 blue=texture2D(coast,sky).rgb;
+   color=skyLight(uv,blue);
+   if(x>.57 && y<.47){
+    // Hinge at the thick stem. Every point on the hanging bough uses
+    // the same rotation, including the fruit. No per-pixel undulation.
+    vec2 hinge=vec2(.875,.165);
+    float load=smoothstep(.04,.17,y)*(1.-smoothstep(.8,.93,x));
+    float wind=.006*sin(1.58*t)+.003*sin(2.31*t+.75)+.002*sin(.61*t);
+    float angle=load*wind;
+    vec2 aspect=vec2(1.77778,1.);
+    vec2 p=hinge+mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*((uv-hinge)*aspect)/aspect;
+    vec3 day=texture2D(daylight,p).rgb;
+    float foliage=1.-smoothstep(.53,.77,day.b);
+    vec3 branch=original(p);
+    float fringe=smoothstep(.27,.77,day.b);
+    branch*=1.-fringe*weights.z*.82;
+    // Pale sky visible through gaps in leaves.
+    color=mix(color,branch,foliage);
+   }
+  }else{
+   float d=smoothstep(.597,.74,y);
+   float a=fract(t*.32);
+   vec2 p=vec2(x,.697+(y-.597)*1.52);
+   vec3 sea=mix(wave(p,a,d),wave(p,fract(a+.5),d),smoothstep(.22,.5,abs(a-.5)));
+   float luma=dot(sea,vec3(.25,.6,.15));
+   vec3 base=original(uv);
+   float reflection=abs(x-.486+.008*d*sin(y*424.+t*3.5));
+   float lane=exp(-reflection/(.013+.066*d));
+   float shine=lane*(.27+smoothstep(.3,.77,luma)*1.55);
+   vec3 sunset=vec3(.165,.12,.19)+vec3(.93,.69,.59)*luma+vec3(.91,.46,.14)*shine;
+   vec3 night=vec3(.005,.024,.064)+vec3(.177,.32,.46)*luma+vec3(.44,.56,.68)*shine;
+   color=(sea*vec3(.89,.92,.9)+vec3(.074,.04,.035))*weights.x+sunset*weights.y+night*weights.z;
+   if(y>.716){
+    vec3 day=texture2D(daylight,uv).rgb;
+    float rock=1.-smoothstep(-.015,.046,day.b-day.r);
+    float underRim=1.-smoothstep(-.005,.035,texture2D(daylight,uv-vec2(0.,.009)).b-texture2D(daylight,uv-vec2(0.,.009)).r);
+    float wall=smoothstep(.72,.74,y)*max(max(rock,underRim),smoothstep(.756,.765,y));
+    color=mix(color,base,wall);
+   }
+  }
+  gl_FragColor=vec4(color,1.);
+ }`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+ gl.useProgram(program);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const point=gl.getAttribLocation(program,'point');
+ gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+ const time=gl.getUniformLocation(program,'t');
+ const weights=gl.getUniformLocation(program,'weights');
+ const images=[document.querySelector('#foreground'),document.querySelector('#coast')];
+ const names=['daylight','coast'];
+ await Promise.all(images.map(img=>img.decode()));
+ images.forEach((img,index)=>{
+  gl.activeTexture(gl.TEXTURE0+index);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  gl.uniform1i(gl.getUniformLocation(program,names[index]),index);
+ });
+ const main=document.querySelector('main');
+ const target=()=>['day','dusk','night'].map(key=>Number(key===main.dataset.scene));
+ let current=target(),from=current,to=current,start=-1000;
+ let frame,clock=0,last=0;
+ function draw(now){
+  const moving=!motion.matches&&!document.hidden&&!notes.open;
+  if(moving&&last)clock+=Math.min(.05,(now-last)/1000);
+  last=moving?now:0;
+  const progress=motion.matches?1:Math.min(1,Math.max(0,(now-start)/650));
+  const k=progress*progress*(3-2*progress);
+  current=from.map((v,i)=>v+(to[i]-v)*k);
+  gl.uniform3fv(weights,current);
+  gl.uniform1f(time,clock);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  canvas.hidden=false;
+  if(moving)frame=requestAnimationFrame(draw);
+ }
+ function sync(){
+  cancelAnimationFrame(frame);
+  if(gl.isContextLost()){canvas.hidden=true;return}
+  draw(performance.now());
+ }
+ function resize(){
+  const scale=Math.min(Math.max(1.25,devicePixelRatio),3200/landscape.clientWidth,1800/landscape.clientHeight);
+  canvas.width=Math.round(landscape.clientWidth*scale);
+  canvas.height=Math.round(landscape.clientHeight*scale);
+  gl.viewport(0,0,canvas.width,canvas.height);
+  gl.uniform2f(gl.getUniformLocation(program,'aspect'),canvas.width/canvas.height,1);
+  sync();
+ }
+ resize();new ResizeObserver(resize).observe(landscape);
+ new MutationObserver(()=>{from=current;to=target();start=performance.now();sync()}).observe(main,{attributes:true,attributeFilter:['data-scene']});
+ new MutationObserver(sync).observe(notes,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener('change',sync);
+ canvas.addEventListener('webglcontextlost',sync);
+}
+breeze().catch(()=>{canvas.hidden=true});
 </script>
 </body>
 </html>
