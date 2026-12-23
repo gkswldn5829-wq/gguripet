@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-7xVSuWcglp5JdVWsQQUkulYn37qqDyOA1IT0OqGVkR0='; style-src 'sha256-ZJpqO3MRLK5MU19d7RZTMrUPBbpnqGlKi/JgLALe0bA='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-zzhyLAzXkm00jXv573yDYrzmGKN67tgnM1188ySS900='; style-src 'sha256-ZJpqO3MRLK5MU19d7RZTMrUPBbpnqGlKi/JgLALe0bA='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주도 사는 꾸리</title>
 <meta name="description" content="컴퓨터 화면에서 함께 지내는 고양이, 꾸리. 설치와 업데이트.">
@@ -204,12 +204,12 @@ const latest='https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/late
 const notes=document.querySelector('#notes');
 const label=document.querySelector('#version');
 const savedKey='gguri-release-v1';
-const fallback={tag_name:'v1.2.7',published_at:'2026-12-22T08:40:37Z',body:'- 더 작게도, 더 크게도 만들 수 있어요\n- 간식과 물그릇이 진짜처럼 보여요\n- 하루가 다양해져서 같은 행동을 덜 되풀이해요\n- 누우면 배를 바닥에 붙이고 앞발은 작업표시줄에 걸쳐요\n- 털 가장자리가 깨끗해졌어요'};
+const fallback={"tag_name":"v1.2.7-setup.2","published_at":"2026-12-23T02:21:50Z","body":"- 기존 설치 폴더를 자동으로 찾아 업데이트해요.\n- 다른 파일이 들어 있는 폴더에는 새로 설치하지 않아요.\n- 설치가 끝난 뒤 꾸리를 열 수 없으면 안내가 표시돼요.\n- 꾸리 앱은 v1.2.7 그대로예요. 이미 잘 사용 중이면 다시 설치할 필요가 없어요."};
 function showRelease(release,verified){
- const version=release.tag_name;
+ const version=release.tag_name.split('-setup.')[0];
  const date=new Date(release.published_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
  label.textContent=(verified?'최신 버전 ':'최근 확인 ')+version;
- notes.querySelector('h2').textContent=version+' 업데이트';
+ notes.querySelector('h2').textContent=version+(release.tag_name.includes('-setup.')?' 설치 개선':' 업데이트');
  notes.querySelector('time').textContent=date+' 공개';
  const list=notes.querySelector('ul');
  list.replaceChildren();
@@ -224,7 +224,7 @@ function showRelease(release,verified){
 
 }
 let cached=fallback,lastCheck=0;
-try{const saved=JSON.parse(localStorage.getItem(savedKey));if(typeof saved?.tag_name==='string'&&Number.isFinite(Date.parse(saved.published_at)))cached=saved}catch{}
+try{const saved=JSON.parse(localStorage.getItem(savedKey));if(typeof saved?.tag_name==='string'&&Date.parse(saved.published_at)>=Date.parse(fallback.published_at))cached=saved}catch{}
 async function refresh(){
  if(Date.now()-lastCheck<300000)return;
  lastCheck=Date.now();
@@ -235,6 +235,7 @@ async function refresh(){
   if(!response.ok)throw Error();
   const {tag_name,published_at,body}=await response.json();
   if(typeof tag_name!=='string'||!/^v?\d+\.\d+\.\d+([+-][a-zA-Z0-9.-]+)?$/.test(tag_name)||!Number.isFinite(Date.parse(published_at))||!(body==null||typeof body==='string'))throw Error();
+  if(Date.parse(published_at)<Date.parse(fallback.published_at))throw Error();
   cached={tag_name,published_at,body};
   showRelease(cached,true);
   try{localStorage.setItem(savedKey,JSON.stringify(cached))}catch{}
