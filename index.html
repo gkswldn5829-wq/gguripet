@@ -3,238 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>꾸리, 컴퓨터에 사는 고양이</title>
-<meta name="description" content="작업표시줄 위에서 걷고, 자고, 부르면 대답하는 삼색 고양이 꾸리를 내 컴퓨터로 데려오세요. 이미 함께 살고 있다면 여기서 새 버전으로 바꿀 수 있어요.">
+<title>제주도 사는 꾸리</title>
+<meta name="description" content="컴퓨터 화면에서 함께 지내는 고양이, 꾸리를 데려오세요. 이미 함께 살고 있다면 여기서 새 버전으로 바꿀 수 있어요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="컴퓨터에 고양이 한 마리">
-<meta property="og:description" content="작업표시줄 위에 사는 고양이, 꾸리를 데려오세요.">
+<meta property="og:title" content="제주도 사는 꾸리">
+<meta property="og:description" content="컴퓨터 화면에서 함께 지내는 고양이예요. 데려가세요.">
 <meta property="og:url" content="https://gkswldn5829-wq.github.io/gguripet/">
 <meta property="og:image" content="https://gkswldn5829-wq.github.io/gguripet/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#465249">
+<meta name="theme-color" content="#B4CADD">
 <link rel="icon" href="icon.png">
-<link rel="preload" as="image" href="day.webp">
-<link rel="preload" as="image" href="cat/still.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/title.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/body.woff2" crossorigin>
+<link rel="preload" as="image" href="jeju-day.webp">
 <style>
+  @font-face { font-family: 'Hallasan'; src: url(fonts/title.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Jeju'; src: url(fonts/body.woff2) format('woff2'); font-display: swap; }
   :root {
-    --wall: #39453C;
-    --plaster: #E6EAE4;
-    --ink: #212824;
-    --chalk: #F5F3EC;
-    --ginger: #E9A25A;
-    --night: #0B181B;
-    --side: clamp(22px, 6.2vw, 112px);
-    --bar: 56px;
-    --title: 'Gowun Batang', 'Batang', serif;
+    --basalt: #2A2726;
+    --sea: #1F6C7A;
+    --sky: #B4CADD;
+    --tangerine: #F18A1F;
+    --white: #fff;
+    --side: clamp(22px, 6vw, 108px);
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { font: 400 17px/1.75 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--ink); background: var(--plaster); word-break: keep-all; overflow-wrap: break-word; }
-  h1, h2 { font-family: var(--title); font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+  body { font: 400 17px/1.8 'Jeju', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--basalt); background: var(--white); word-break: keep-all; overflow-wrap: break-word; overflow-x: hidden; }
+  h1, h2, .shout { font-family: 'Hallasan', 'Jeju', 'Malgun Gothic', sans-serif; font-weight: 400; line-height: 1.12; }
+  h2 { font-size: clamp(40px, 4.6vw, 68px); }
   button, a { font: inherit; color: inherit; }
-  button { cursor: pointer; border: 0; background: none; padding: 0; }
-  :focus-visible { outline: 3px solid var(--ginger); outline-offset: 3px; }
-  [hidden] { display: none !important; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
+  img { display: block; }
+  :focus-visible { outline: 3px solid var(--tangerine); outline-offset: 4px; border-radius: 6px; }
 
-  /* a screen with her on its taskbar: once by day, once by night */
-  .screen { position: relative; overflow: hidden; color: var(--chalk); height: 100svh; min-height: 600px; max-height: 1000px; }
-  .wall { position: absolute; inset: 0 0 var(--bar); width: 100%; height: calc(100% - var(--bar)); object-fit: cover; object-position: 70% 60%; }
-  .words { position: absolute; z-index: 3; left: var(--side); top: clamp(56px, 17svh, 170px); width: min(33em, 46vw); }
-  h1 { font-size: clamp(50px, 6.1vw, 100px); line-height: 1.12; }
-  .words p { margin-top: 26px; max-width: 25em; font-size: 18px; }
-  .go { display: inline-block; margin-top: 34px; padding: 15px 34px 16px; border-radius: 8px; background: var(--ginger); color: #231A10; font-weight: 700; font-size: 19px; line-height: 1.4; text-decoration: none; }
-  .go:hover { background: #F2B171; }
+  .go { display: inline-block; padding: 17px 36px 15px; border-radius: 999px; background: var(--tangerine); color: #241503; font-size: 20px; line-height: 1.4; text-decoration: none; transition: background .15s; }
+  .go:hover { background: #FF9D37; }
   .go:active { transform: translateY(1px); }
-  .words .small { margin-top: 16px; font-size: 15px; line-height: 1.65; }
+
+  /* Her place in Jeju. The photograph, she and her things share one box, so that she sits on the same stones on every screen. */
+  .place { position: relative; overflow: hidden; height: 100svh; min-height: 620px; max-height: 1100px; background: var(--sky); }
+  .scene { position: absolute; bottom: 0; left: 50%; width: max(100%, calc(var(--tall) * 1.7778)); aspect-ratio: 16 / 9; transform: translateX(-50%); --tall: clamp(620px, 100svh, 1100px); }
+  .scene > .photo { width: 100%; height: 100%; object-fit: cover; }
+  .scene > * { position: absolute; }
+  .shade { background: radial-gradient(closest-side, rgba(14, 10, 8, .62), rgba(14, 10, 8, .34) 55%, transparent); pointer-events: none; }
+
+  .cat { left: 45.6%; width: 23.4%; bottom: 14.6%; aspect-ratio: 416 / 614; cursor: grab; }
+  .cat:active { cursor: grabbing; }
+  .cat img { width: 100%; height: 100%; pointer-events: none; user-select: none; }
+  .cat:focus-visible { outline-offset: -4vw; }
+  .thing { text-align: center; }
+  .thing img { width: 100%; height: auto; transition: transform .16s; }
+  .thing:hover img { transform: translateY(-5%); }
+  .thing span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 1.1em; white-space: nowrap; color: #fff; font-size: clamp(14px, 1.15vw, 18px); line-height: 1.3; }
+  .thing.gone img { visibility: hidden; }
+  .fish { left: 69.5%; width: 7.4%; bottom: 21.7%; }
+  .bowl { left: 80.4%; width: 6.6%; bottom: 21.3%; }
+  .shout { left: 65.2%; bottom: 36%; font-size: clamp(26px, 2.9vw, 48px); transform: rotate(-4deg); white-space: nowrap; }
+  .shout::after { content: ''; position: absolute; left: 2%; right: 4%; bottom: -.06em; height: 3px; border-radius: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+  .shout:hover::after, .shout[aria-pressed=true]::after { transform: none; }
+
+  .words { position: absolute; z-index: 2; left: var(--side); top: clamp(40px, 8.5svh, 110px); }
+  h1 { font-size: clamp(72px, min(10.2vw, 18svh), 172px); line-height: .98; margin-left: -.03em; white-space: nowrap; }
+  .words p { margin-top: 26px; max-width: 21em; font-size: clamp(17px, 1.3vw, 20px); }
+  .words .go { margin-top: 28px; }
+  .act { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+  .act .go { margin: 0; flex: none; }
+  .words .small { margin: 0; max-width: none; font-size: 15px; line-height: 1.7; }
   .words .small a { text-underline-offset: 4px; }
 
-  .bar { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: var(--bar); background: #DDE3DE; color: #212824; display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .bar button { height: 44px; border-radius: 6px; display: flex; align-items: center; gap: 9px; padding: 0 13px; font-size: 15px; position: relative; white-space: nowrap; }
-  .bar button:hover { background: #EFF3EF; }
-  .bar button img { height: 27px; width: auto; display: block; }
-  .bar button::after { content: ''; position: absolute; left: 50%; bottom: 1px; height: 3px; width: 0; border-radius: 2px; background: #B4662A; transform: translateX(-50%); transition: width .18s; }
-  .bar button[aria-pressed=true]::after { width: 18px; }
-  .bar .find { height: 38px; border-radius: 19px; background: #F6F8F5; padding: 0 22px 0 15px; margin-right: 6px; }
-  .bar .find:hover { background: #fff; }
-  .bar .find svg { width: 17px; height: 17px; }
-  .night .clock { font-size: 13px; }
-  .clock { position: absolute; right: 18px; font-size: 12.5px; line-height: 1.4; text-align: right; font-variant-numeric: tabular-nums; }
+  /* On the computer the taskbar is her wall. */
+  .desk { padding-top: clamp(90px, 11vw, 170px); overflow: hidden; }
+  .desk .say { padding: 0 var(--side); display: flex; flex-wrap: wrap; gap: 26px clamp(40px, 8vw, 150px); align-items: end; }
+  .desk .say p { max-width: 27em; }
+  .stroll { position: relative; margin-top: clamp(20px, 4vw, 60px); height: calc(var(--w) * .494 + 54px); --w: clamp(340px, 44vw, 660px); }
+  .stroll > img { position: absolute; z-index: 1; left: 0; bottom: calc(54px - var(--w) * .0214); width: var(--w); height: auto; will-change: transform; }
+  .taskbar { position: absolute; inset: auto 0 0; height: 58px; background: #E4EBF1; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .taskbar svg { width: 27px; height: 27px; flex: none; }
+  .taskbar .find { width: 210px; height: 36px; border-radius: 18px; background: #F8FAFC; padding: 0 16px; font-size: 14px; line-height: 38px; color: #5B6670; }
+  .taskbar img { width: 30px; height: 30px; }
+  .taskbar .clock { position: absolute; right: 18px; font-size: 12.5px; line-height: 1.5; text-align: right; }
 
-  .cat { --h: min(78svh, 740px); position: absolute; z-index: 2; right: clamp(10px, 11vw, 230px); height: var(--h); bottom: calc(var(--bar) - var(--h) * .156); aspect-ratio: 416 / 614; cursor: grab; -webkit-tap-highlight-color: transparent; }
-  .cat:active { cursor: grabbing; }
-  .cat img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
-  .cat:focus-visible { outline-offset: -40px; border-radius: 40px; }
+  /* Everybody on the wall, in their best clothes. */
+  .clothes { position: relative; background: var(--sea); color: #fff; padding-top: clamp(80px, 9vw, 140px); overflow: hidden; }
+  .clothes .say { padding: 0 var(--side); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 60px; }
+  .clothes .say p { max-width: 24em; }
+  .row { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; margin-top: clamp(50px, 6vw, 90px); --u: clamp(.36px, .0268vw, .56px); }
+  .row img { flex: none; height: auto; width: calc(var(--n) * var(--u)); margin-right: calc(var(--back, 0) * var(--u)); }
+  .wall { display: block; width: max(100%, 1500px); max-width: none; height: auto; position: relative; margin: -34px 0 0 50%; transform: translateX(-50%); }
 
-  main h2 { font-size: clamp(34px, 3.5vw, 54px); line-height: 1.25; }
-  .how { padding: clamp(80px, 10vw, 150px) var(--side) 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 clamp(36px, 6vw, 110px); align-items: center; }
-  .how img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  ol { list-style: none; counter-reset: s; padding: 0; margin-top: 34px; max-width: 27em; }
-  ol li { counter-increment: s; position: relative; padding: 0 0 26px 40px; }
-  ol li::before { content: counter(s); position: absolute; left: 0; top: -3px; font: 700 25px/1.4 var(--title); color: #A3541A; }
-  ol b { display: block; font-size: 18.5px; }
+  /* Three pictures, in the order they come up. */
+  .bring { padding: clamp(90px, 11vw, 170px) var(--side) clamp(70px, 8vw, 120px); }
+  .steps { list-style: none; padding: 0; margin-top: clamp(110px, 11vw, 170px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(26px, 3.4vw, 60px); }
+  .steps li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .pic { align-self: end; position: relative; }
+  .steps b { display: block; margin: 30px 0 6px; font: 400 clamp(27px, 2.3vw, 35px)/1.25 'Hallasan', 'Jeju', sans-serif; }
+  .got { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px #D5DCE2, 0 18px 40px -18px rgba(42, 39, 38, .35); padding: 22px 24px 24px; font-size: 15px; line-height: 1.5; }
+  .got small { display: block; color: #66717A; font-size: 13.5px; margin-bottom: 16px; }
+  .got div { display: flex; align-items: center; gap: 14px; background: #EEF3F7; border-radius: 9px; padding: 13px 14px; }
+  .got img { width: 38px; height: 38px; }
+  .got i { display: block; font-style: normal; color: #66717A; font-size: 13px; }
+  .win { background: #0D5CAB; color: #fff; padding: 30px 26px 22px; font: 400 14px/1.6 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+  .win strong { display: block; font-weight: 400; font-size: 21px; line-height: 1.4; margin-bottom: 8px; }
+  .win u { display: inline-block; margin-top: 8px; text-underline-offset: 4px; }
+  .win .btn { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  .win .btn span { border: 2px solid #fff; padding: 2px 18px; }
+  .win .btn span:first-child { background: #fff; color: #0D5CAB; font-weight: 700; }
+  .nap { position: absolute; z-index: 1; left: 2%; width: 96%; height: auto; bottom: 100%; margin-bottom: -6.9%; }
+  .setup { width: 100%; height: auto; border-radius: 12px; }
 
-  .blue { padding: clamp(90px, 11vw, 170px) var(--side) clamp(100px, 12vw, 180px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 60px clamp(36px, 6vw, 110px); align-items: end; }
-  .blue p { margin-top: 20px; max-width: 28em; }
-  .scene { width: min(100%, 600px); justify-self: center; }
-  .scene > img { display: block; position: relative; z-index: 1; width: 92%; height: auto; margin: 0 auto -6.6%; }
-  .win { background: #0D5CAB; color: #fff; padding: 46px 36px 30px; font: 400 15.5px/1.65 'Malgun Gothic', 'Pretendard Variable', sans-serif; }
-  .win strong { display: block; font-weight: 400; font-size: 26px; line-height: 1.4; margin-bottom: 12px; }
-  .win u { display: inline-block; margin-top: 10px; text-underline-offset: 4px; }
-  .win .row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 44px; }
-  .win .row span { border: 2px solid #fff; padding: 3px 26px; }
-  .win .row span:first-child { background: #fff; color: #0D5CAB; font-weight: 700; }
+  .ask { padding: 0 var(--side) clamp(100px, 11vw, 170px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(26px, 3.4vw, 60px); }
+  .ask h3 { font: 400 20px/1.5 'Jeju', sans-serif; color: var(--sea); }
+  .ask p { margin-top: 8px; }
 
-  .night { background: var(--night); }
-  .night .wall { object-position: 84% 100%; }
-  .night .bar { background: #18262A; color: #C9D2CF; }
-  .night .asleep { --w: min(50vw, 780px); position: absolute; z-index: 2; right: clamp(20px, 13vw, 260px); bottom: calc(var(--bar) - var(--w) * .0225); width: var(--w); height: auto; filter: brightness(.72) sepia(.14) saturate(1.05); }
-  .night .words { top: clamp(48px, 11svh, 120px); width: min(40em, 52vw); }
-  .night .words p { margin-top: 18px; max-width: 31em; font-size: 17px; }
-  .night ul { margin: 18px 0 0; padding: 0; list-style: none; line-height: 1.95; }
-  .night .go { margin-top: 26px; }
+  /* The same place after dark. */
+  .night { color: #fff; background: #0C1D38; height: max(100svh, 860px); }
+  .night .scene { --tall: clamp(860px, 100svh, 1100px); }
+  .night .asleep { left: 48.5%; width: 34%; height: auto; bottom: 20%; filter: brightness(.66) sepia(.16) saturate(1.1); }
+  .night .words { top: clamp(56px, 9svh, 110px); }
+  .night .words p { margin-top: 20px; max-width: 26em; }
+  .night ul { margin: 26px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 2; }
 
-  .ask { background: var(--night); color: #DCE2DE; padding: clamp(80px, 9vw, 140px) var(--side) 60px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px clamp(36px, 6vw, 110px); }
-  .ask h2 { color: var(--chalk); }
-  details { border-bottom: 1px solid #2C3E42; }
-  summary { cursor: pointer; padding: 17px 0; font-size: 18px; font-weight: 600; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; float: right; font-weight: 400; font-size: 22px; line-height: 1.4; color: #93A19E; }
-  details[open] summary::after { content: '−'; }
-  summary:hover { color: var(--ginger); }
-  details p { padding: 0 0 22px; max-width: 37em; }
-  footer { background: var(--night); color: #93A19E; padding: 20px var(--side) 44px; font-size: 14px; }
-
-  @media (max-width: 1100px) and (min-width: 821px) { .clock { display: none; } .bar { justify-content: flex-start; padding-left: calc(var(--side) - 14px); } }
   @media (max-width: 820px) {
     body { font-size: 16.5px; }
-    .screen { height: auto; min-height: 0; max-height: none; }
-    header.screen { background: linear-gradient(#39463E, #56635A 60%); }
-    header .wall { top: auto; bottom: var(--bar); height: 56%; object-position: 86% 50%; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
-    .words, .night .words { position: relative; left: 0; top: 0; width: auto; padding: 60px var(--side) 0; }
-    h1 { font-size: clamp(46px, 13.6vw, 76px); }
-    .words p { font-size: 17px; margin-top: 20px; }
+    .place { height: auto; max-height: none; min-height: 0; background: linear-gradient(#93B7D8, #C3D3E1 70%); }
+    .words, .night .words { position: relative; left: 0; top: 0; padding: 46px var(--side) 0; }
+    h1 { font-size: clamp(50px, 18.2vw, 140px); }
+    .act { display: block; margin-top: 24px; }
+    .words .small { margin-top: 14px; }
+    .words p { max-width: none; font-size: 17px; margin-top: 18px; }
     .go { display: block; text-align: center; }
-    .cat { position: relative; display: block; right: auto; bottom: auto; width: min(80vw, 360px); height: auto; margin: 2px auto 0; margin-bottom: calc(var(--bar) - min(80vw, 360px) * .23); }
-    .bar { justify-content: space-evenly; gap: 0; padding: 0 6px; }
-    .bar .find { padding: 0 16px 0 12px; margin: 0; }
-    .bar button { padding: 0 10px; }
-    .clock { display: none; }
-    .how, .blue, .ask { grid-template-columns: minmax(0, 1fr); }
-    .how { gap: 44px; }
-    .how > div { order: -1; }
-    .win { padding: 34px 22px 22px; }
-    .night .asleep { --w: 94vw; position: relative; display: block; right: auto; bottom: auto; margin: 44px auto calc(var(--bar) - var(--w) * .0225); }
+    .stage { position: relative; height: 128vw; max-height: 640px; margin-top: -8vw; }
+    .place .scene, .night .scene { --tall: 100%; height: 100%; width: auto; left: 0; transform: translateX(calc(50vw - 63.5%)); -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
+    .thing span { font-size: 14px; }
+    .cat { left: 43.4%; width: 25%; }
+    .fish { left: 66.2%; width: 7%; }
+    .bowl { left: 74.6%; width: 6.4%; }
+    .shout { left: 65%; bottom: 37%; font-size: 30px; }
+    .desk .say, .clothes .say { display: block; }
+    .say p { margin-top: 16px; }
+    .taskbar .find { width: 120px; }
+    .taskbar .clock { display: none; }
+    .row { justify-content: flex-start; overflow-x: auto; padding: 0 var(--side); --u: .4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+    .row img { scroll-snap-align: center; }
+    .row::-webkit-scrollbar { display: none; }
+    .steps { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+    .steps li { display: block; margin-top: 34px; }
+    .steps li:nth-child(2) { margin-top: 170px; }
+    .steps b { margin-top: 22px; }
+    .ask { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .night { height: auto; background: linear-gradient(#0B1B3A, #14284B 70%); }
+    .night .asleep { left: 45%; width: 37%; }
   }
+  @media (min-width: 821px) { .stage { display: contents; } }
+  @media (max-width: 1240px) and (min-width: 821px) { .act { display: block; } .words .small { margin-top: 14px; } }
+  @media (max-width: 1080px) and (min-width: 821px) { .taskbar .clock { display: none; } .win { padding: 24px 18px 18px; } .win .btn span { padding: 2px 10px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 
-<header class="screen">
-  <img class="wall" src="day.webp" alt="">
+<header class="place">
   <div class="words">
-    <h1>컴퓨터에<br>고양이 한 마리</h1>
-    <p>꾸리는 작업표시줄 위에서 걷고, 자고, 부르면 대답합니다. 지금 앉아 있는 꾸리를 눌러 쓰다듬어 보세요.</p>
-    <a class="go" data-go href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">꾸리 데려오기</a>
-    <p class="small" id="status" role="status">윈도우 10과 11에서 무료로 쓸 수 있어요.<br>이미 함께 살고 있어도 같은 버튼으로 새 버전이 됩니다.</p>
+    <h1>제주도 사는<br>꾸리</h1>
+    <p>컴퓨터 화면에서 함께 지내는 고양이예요. 걸어 다니고, 낮잠을 자고, 부르면 대답합니다.</p>
+    <div class="act">
+      <a class="go" data-go href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">꾸리 데려오기</a>
+      <p class="small" id="status" role="status">윈도우 컴퓨터에서 무료로 쓸 수 있어요.<br>이미 꾸리가 있어도 같은 버튼으로 새 버전이 됩니다.</p>
+    </div>
   </div>
-  <button class="cat" id="cat" aria-label="꾸리 쓰다듬기"><img id="film" src="cat/still.png" width="416" height="614" alt="작업표시줄 위에 앉아 있는 삼색 고양이 꾸리"></button>
-  <div class="bar" role="group" aria-label="꾸리에게 해 주기">
-    <button class="find" data-play="call" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.7"/><path d="M13 13l4.6 4.6"/></svg>꾸리야, 부르기</button>
-    <button data-play="treat" aria-pressed="false"><img src="fish.webp" alt="">간식</button>
-    <button data-play="water" aria-pressed="false"><img src="water_bowl.webp" alt="">물</button>
-    <div class="clock" aria-hidden="true"><span id="time"></span><br><span id="date"></span></div>
-  </div>
+  <div class="stage"><div class="scene">
+    <img class="photo" src="jeju-day.webp" width="2560" height="1440" alt="바다가 보이는 제주 돌담과 귤나무">
+    <div class="shade" style="left:48%;width:19%;bottom:21.2%;height:4.6%"></div>
+    <button class="cat" id="cat" aria-label="꾸리 쓰다듬기"><img id="film" src="cat/still.png" width="416" height="614" alt="돌담 위에 앉아 있는 삼색 고양이 꾸리"></button>
+    <button class="shout" data-play="call" aria-pressed="false" aria-label="꾸리 부르기">꾸리야!</button>
+    <div class="shade" style="left:69%;width:8.6%;bottom:20.9%;height:2.6%"></div>
+    <div class="shade" style="left:79.8%;width:8%;bottom:20.5%;height:2.8%"></div>
+    <button class="thing fish" data-play="treat" aria-pressed="false"><img src="fish.webp" alt=""><span>간식 주기</span></button>
+    <button class="thing bowl" data-play="water" aria-pressed="false"><img src="water_bowl.webp" alt=""><span>물 주기</span></button>
+  </div></div>
 </header>
 
 <main>
-<section class="how" id="how">
-  <img src="setup.png" width="1264" height="801" loading="lazy" alt="꾸리 설치 창. 오른쪽 아래에 주황색 설치 시작 버튼이 있다">
-  <div>
-    <h2>데려오는 방법</h2>
-    <ol>
-      <li><b>「꾸리 데려오기」를 누르세요</b>영상으로 된 고양이라 파일이 조금 커요. 540MB쯤 됩니다.</li>
-      <li><b>내려받은 파일을 여세요</b>브라우저 오른쪽 위나 「다운로드」 폴더에 <span style="white-space:nowrap">GguriPet-Setup</span>이라는 이름으로 있어요.</li>
-      <li><b>「설치 시작」을 누르세요</b>잠시 뒤 꾸리가 작업표시줄로 걸어 나옵니다.</li>
-    </ol>
+<section class="desk">
+  <div class="say">
+    <h2>돌담 대신<br>작업표시줄</h2>
+    <p>화면 맨 아래 작업표시줄을 돌담처럼 걸어 다녀요. 앉아 있다가 기지개를 켜고, 졸리면 그 자리에 눕습니다. 아주 작게도, 큼직하게도 만들 수 있고 바쁠 땐 잠깐 숨겨 둘 수 있어요.</p>
   </div>
-</section>
-
-<section class="blue">
-  <div>
-    <h2>파란 창이 막아서면</h2>
-    <p>개인이 만든 프로그램이라 윈도우가 아직 꾸리를 모릅니다. 그래서 처음 열 때 이런 창이 뜰 수 있어요.</p>
-    <p>이 페이지에서 받은 파일이 맞다면 「추가 정보」를 누르고, 그다음 나오는 「실행」을 누르세요.</p>
-  </div>
-  <div class="scene">
-    <img src="cat/lie.webp" width="716" height="249" loading="lazy" alt="파란 창 위에 누워서 자는 꾸리">
-    <div class="win" role="img" aria-label="윈도우 경고 창 그림. 추가 정보를 누르면 실행 버튼이 나타난다">
-      <strong>Windows의 PC 보호</strong>
-      Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.<br>
-      <u>추가 정보</u>
-      <div class="row"><span>실행</span><span>실행 안 함</span></div>
+  <div class="stroll" id="stroll">
+    <img src="cat/walk.webp" width="606" height="299" loading="lazy" alt="작업표시줄 위를 걸어가는 꾸리">
+    <div class="taskbar" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#1B7FD1"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+      <span class="find">검색</span>
+      <svg viewBox="0 0 24 24"><path d="M2 6.5A2.5 2.5 0 0 1 4.500 4h4.300l2.200 2.500H19.500A2.500 2.500 0 0 1 22 9v2H2z" fill="#D99A21"/><path d="M2 9.500h20v8A2.500 2.500 0 0 1 19.500 20h-15A2.500 2.500 0 0 1 2 17.500z" fill="#F7C64B"/></svg>
+      <img src="icon.png" alt="">
+      <span class="clock"><span id="time"></span><br><span id="date"></span></span>
     </div>
   </div>
 </section>
 
-<section class="screen night" id="update">
-  <img class="wall" src="night.webp" loading="lazy" alt="">
+<section class="clothes">
+  <div class="say">
+    <h2>옷도 많아요</h2>
+    <p>비 오는 날엔 노란 우비, 설날엔 한복, 크리스마스엔 산타 옷. 골라서 입혀 주세요.</p>
+  </div>
+  <div class="row" role="img" aria-label="우비, 털모자, 한복, 산타 옷, 우주 헬멧, 리본, 요리사 모자, 마녀 모자를 쓴 꾸리들이 돌담 위에 나란히 앉아 있다">
+    <img src="cat/clothes/raincoat.webp" alt="" loading="lazy" style="--n:345;--back:26">
+    <img src="cat/clothes/knit.webp" alt="" loading="lazy" style="--n:325;--back:26">
+    <img src="cat/clothes/hanbok.webp" alt="" loading="lazy" style="--n:334;--back:26">
+    <img src="cat/clothes/astronaut.webp" alt="" loading="lazy" style="--n:350;--back:30">
+    <img src="cat/clothes/santa.webp" alt="" loading="lazy" style="--n:706;--back:-150">
+    <img src="cat/clothes/ribbon.webp" alt="" loading="lazy" style="--n:336;--back:26">
+    <img src="cat/clothes/chef.webp" alt="" loading="lazy" style="--n:329;--back:26">
+    <img src="cat/clothes/witch.webp" alt="" loading="lazy" style="--n:416;--back:10">
+    <img src="cat/clothes/crown.webp" alt="" loading="lazy" style="--n:326">
+  </div>
+  <img class="wall" src="wall.webp" width="2560" height="328" alt="" loading="lazy">
+</section>
+
+<section class="bring" id="how">
+  <h2>데려오는 방법</h2>
+  <ol class="steps">
+    <li>
+      <div class="pic got" role="img" aria-label="브라우저의 다운로드 목록에 GguriPet-Setup.exe가 있다"><small>다운로드</small><div><img src="icon.png" alt=""><span>GguriPet-Setup.exe<i>517MB, 완료</i></span></div></div>
+      <div><b>받은 파일을 여세요</b>「꾸리 데려오기」를 누르면 받기 시작해요. 다 받은 파일은 브라우저 오른쪽 위나 다운로드 폴더에 있습니다.</div>
+    </li>
+    <li>
+      <div class="pic">
+        <img class="nap" src="cat/lie.webp" width="716" height="249" loading="lazy" alt="파란 창 위에 누워서 자는 꾸리">
+        <div class="win" role="img" aria-label="윈도우 경고 창 그림. 추가 정보를 누르면 실행 버튼이 나타난다">
+          <strong>Windows의 PC 보호</strong>
+          Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.<br>
+          <u>추가 정보</u>
+          <div class="btn"><span>실행</span><span>실행 안 함</span></div>
+        </div>
+      </div>
+      <div><b>파란 창이 뜨면 「추가 정보」</b>개인이 만든 프로그램이라 윈도우가 아직 꾸리를 몰라요. 「추가 정보」를 누르고 「실행」을 누르세요. 안 뜨면 그냥 넘어가면 됩니다.</div>
+    </li>
+    <li>
+      <div class="pic"><img class="setup" src="setup.png" width="1264" height="801" loading="lazy" alt="꾸리 설치 창. 오른쪽 아래에 주황색 설치 시작 버튼이 있다"></div>
+      <div><b>「설치 시작」을 누르세요</b>잠시 뒤 꾸리가 작업표시줄로 걸어 나옵니다. 이제 같이 살면 돼요.</div>
+    </li>
+  </ol>
+</section>
+
+<section class="ask" aria-label="자주 묻는 것">
+  <div><h3>맥이나 휴대폰에서도 되나요?</h3><p>아직은 윈도우 10과 11에서만 살 수 있어요.</p></div>
+  <div><h3>회사 컴퓨터에 설치가 안 돼요</h3><p>회사 보안 프로그램이 막은 거예요. 풀려고 하지 말고 집 컴퓨터에서 만나 주세요.</p></div>
+  <div><h3>지우고 싶어요</h3><p>윈도우 설정의 「설치된 앱」에서 GguriPet을 찾아 제거하면 됩니다.</p></div>
+</section>
+
+<section class="place night" id="update">
   <div class="words">
     <h2>이미 꾸리가 있다면</h2>
     <p>똑같이 받아서 열면 새 버전으로 바뀝니다. 꾸리를 끄지 않아도 되고, 크기와 옷과 소리 설정도 그대로 남아요.</p>
-    <p>1.2.7에서 달라진 것</p>
-    <ul style="margin-top:4px">
+    <a class="go" data-go href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">새 버전 받기</a>
+    <ul aria-label="1.2.7에서 달라진 것">
       <li>더 작게도, 더 크게도 만들 수 있어요</li>
       <li>간식과 물그릇이 진짜처럼 보여요</li>
-      <li>하루가 다양해져서 같은 행동을 덜 되풀이해요</li>
-      <li>누우면 배를 바닥에 붙이고 앞발은 작업표시줄에 걸쳐요</li>
-      <li>털 가장자리가 깨끗해졌어요</li>
+      <li>같은 행동을 덜 되풀이해요</li>
+      <li>누우면 바닥에 착 붙어요</li>
     </ul>
-    <a class="go" data-go href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">새 버전 받기</a>
   </div>
-  <img class="asleep" src="cat/sleep.webp" width="712" height="380" loading="lazy" alt="밤에 작업표시줄 위에서 웅크리고 자는 꾸리">
-  <div class="bar" aria-hidden="true"><div class="clock">오전 1:24</div></div>
-</section>
-
-<section class="ask">
-  <h2>궁금한 것</h2>
-  <div>
-    <details><summary>맥이나 휴대폰에서도 되나요?</summary><p>아직은 윈도우 10, 11 컴퓨터에서만 됩니다. 휴대폰으로 보고 있다면 이 페이지 주소를 컴퓨터로 보내 주세요.</p></details>
-    <details><summary>회사 컴퓨터에서 설치가 안 돼요</summary><p>회사 보안 프로그램이 처음 보는 프로그램을 막는 경우가 있어요. 그럴 때는 풀려고 하지 말고 집 컴퓨터에서 만나 주세요.</p></details>
-    <details><summary>일할 때 방해되지 않나요?</summary><p>꾸리를 오른쪽 클릭하면 크기를 바꾸거나, 다른 창 뒤로 보내거나, 잠깐 숨길 수 있어요. 키보드에서 Alt와 G를 함께 눌러도 숨고 다시 나옵니다. 소리도 끌 수 있어요.</p></details>
-    <details><summary>제 화면이나 글을 가져가나요?</summary><p>아니요. 꾸리는 창과 마우스가 어디 있는지만 컴퓨터 안에서 보고 움직입니다. 입력한 글이나 화면을 저장하거나 인터넷으로 보내지 않아요.</p></details>
-    <details><summary>지우고 싶어요</summary><p>윈도우 설정에서 「앱」, 「설치된 앱」으로 들어가 GguriPet을 찾아 제거하면 됩니다.</p></details>
-  </div>
+  <div class="stage"><div class="scene">
+    <img class="photo" src="jeju-night.webp" width="2560" height="1446" loading="lazy" alt="고기잡이배 불빛이 뜬 제주 밤바다">
+    <div class="shade" style="left:49%;width:33%;bottom:19.4%;height:4.4%"></div>
+    <img class="asleep" src="cat/sleep.webp" width="712" height="380" loading="lazy" alt="밤에 돌담 위에서 웅크리고 자는 꾸리">
+  </div></div>
 </section>
 </main>
-
-<footer>꾸리의 영상과 그림은 만든 사람의 것입니다. 파일을 다시 나눠 주는 대신 이 페이지를 알려 주세요.</footer>
 
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* the taskbar clock */
   const tick = () => {
     const d = new Date();
     $('time').textContent = d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
-    $('date').textContent = d.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\s/g, '').replace(/\.$/, '').replace(/\./g, '-');
+    $('date').textContent = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
   };
   tick(); setInterval(tick, 5000);
 
   /* her films: a fresh address each time makes the film start at its first picture */
   const LONG = { treat: 8400, water: 8000, pet: 4900, call: 4450 };
-  const film = $('film'), cat = $('cat'), buttons = [...document.querySelectorAll('[data-play]')], got = {};
+  const film = $('film'), buttons = [...document.querySelectorAll('[data-play]')], got = {};
   const meow = new Audio('cat/meow.mp3'); meow.preload = 'none'; meow.volume = .45;
-  let says = [];
-  let turn = 0, back = 0, shown = null;
+  let says = [], turn = 0, back = 0, shown = null;
   const get = (n) => got[n] || (got[n] = fetch('cat/' + n + '.webp').then((r) => { if (!r.ok) throw 0; return r.blob(); }).catch((e) => { delete got[n]; throw e; }));
   const show = async (n, my) => {
     const blob = await get(n);
@@ -248,21 +305,36 @@
     shown = url;
     return true;
   };
-  const press = (n) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.play === n)));
+  const press = (n) => buttons.forEach((b) => { const on = b.dataset.play === n; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('gone', on); });
   const sit = () => { const my = ++turn; press(''); if (calm) film.src = 'cat/still.png'; else show('sit', my).catch(() => {}); };
   const play = async (n) => {
-    const my = ++turn; clearTimeout(back); says.forEach(clearTimeout); meow.pause(); press(n);
+    const my = ++turn; clearTimeout(back); says.forEach(clearTimeout); meow.pause();
     if (n === 'call') meow.load();
     try {
       if (!await show(n, my)) return;
+      press(n);                                   // (the fish leaves the wall when it lies in front of her)
       back = setTimeout(sit, LONG[n]);
       if (n === 'call') says = [585, 2700].map((ms) => setTimeout(() => { meow.currentTime = 0; meow.play().catch(() => {}); }, ms));
     } catch (e) { if (my === turn) sit(); }
   };
   buttons.forEach((b) => b.addEventListener('click', () => play(b.dataset.play)));
-  cat.addEventListener('click', () => play('pet'));
+  $('cat').addEventListener('click', () => play('pet'));
   if (!calm) sit();
   addEventListener('load', () => setTimeout(() => ['pet', 'call', 'treat', 'water'].reduce((p, n) => p.then(() => get(n)).catch(() => {}), Promise.resolve()), 1200));
+
+  /* her walk: over the ground as fast as her paws go (265 of the film's 1166 px a second), so that they do not slide */
+  const walker = document.querySelector('#stroll > img');
+  let walk = null;
+  const stroll = () => {
+    if (walk) walk.cancel();
+    const w = walker.offsetWidth, far = innerWidth;
+    if (calm || !w) { walker.style.left = '50%'; walker.style.transform = 'translateX(-50%)'; return; }
+    walk = walker.animate([{ transform: `translateX(${-w}px)` }, { transform: `translateX(${far}px)` }], { duration: (far + w) / (w * 265 / 1166) * 1000, iterations: Infinity });
+    walk.currentTime = w * 1.15 / (w * 265 / 1166) * 1000;      // already on the page when it is scrolled to
+  };
+  if (walker.complete) stroll(); else walker.addEventListener('load', stroll);
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; stroll(); } });
 
   /* the button: on a Windows computer it fetches the file, elsewhere it passes the address on */
   const windows = /Windows NT/.test(navigator.userAgent), phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
