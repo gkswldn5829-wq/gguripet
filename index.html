@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-YF+n+z7ljHTxQmokdON1XeOqS1h39hFWjaszHpxZdcM='; style-src 'sha256-ZJpqO3MRLK5MU19d7RZTMrUPBbpnqGlKi/JgLALe0bA='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-ny23uwdie/N4xoH8Hu+ZtGnUyDVIxeG8fy1zfsO5lYo='; style-src 'sha256-hDM8Bqva7a0PSSIQOXeSZXhQa2f5z7fmq+doim0vKaQ='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주도 사는 꾸리</title>
 <meta name="description" content="컴퓨터 화면에서 함께 지내는 고양이, 꾸리. 설치와 업데이트.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="제주도 사는 꾸리">
 <meta property="og:url" content="https://gkswldn5829-wq.github.io/gguripet/">
-<meta property="og:image" content="https://gkswldn5829-wq.github.io/gguripet/share.jpg">
+<meta property="og:image" content="https://gkswldn5829-wq.github.io/gguripet/postcard.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,81 +18,185 @@
 <meta name="theme-color" content="#93B7D8">
 <link rel="icon" href="icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/title.woff2" crossorigin>
-<link rel="preload" as="image" href="jeju-day.webp">
-<link rel="preload" as="image" href="cat/gguri.webp">
+<link rel="preload" as="image" href="coast-day.webp">
+<link rel="preload" as="image" href="cat/loaf.webp">
 <style>
 @font-face{font-family:Jeju;src:url(fonts/title.woff2);font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/hand.woff2);font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#162f34}
-main{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:linear-gradient(#99bada,#d6e4ee 67%);transition:background .6s,color .6s}
-.landscape{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,145svh);height:100%;z-index:-1}
-.photo{position:absolute;width:100%;height:100%;opacity:0;transition:opacity .65s}
-.day,[data-scene=dusk] .dusk,[data-scene=night] .night{opacity:1}
-main[data-scene=dusk]{background:linear-gradient(#b3bfdf,#aab6de 35%,#fbc5a2 70%)}
-main[data-scene=night]{background:linear-gradient(#060e21,#0b1833 60%);color:#fffaf0}
-button,a{cursor:pointer;touch-action:manipulation;color:inherit;border:none;background:none;padding:0;font:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:5px}
-.cat{cursor:default;position:absolute;left:69%;bottom:21.4%;width:min(29%,51svh);transform:translateX(-50%);transition:filter .65s}
-.cat img{display:block;width:100%;filter:sepia(.1) brightness(.96);user-select:none}
-.cat:before,.cat:after{content:"";position:absolute;bottom:-4%;left:-3%;width:105%;height:22%;background:radial-gradient(ellipse closest-side,#1a110bdb,#20120766 67%,transparent);transform:rotate(-1deg);z-index:-1}
-.cat:after{bottom:0;height:11%;left:8%;width:84%}
-[data-scene=dusk] .cat{filter:sepia(.22) brightness(.94)}
-[data-scene=night] .cat{filter:none}
-.brand{position:absolute;left:5%;top:5%;display:flex;align-items:center;gap:9px;font:bold 24px Georgia,serif;letter-spacing:-1.1px}
-.brand img{width:36px;height:auto;border-radius:23%}.filters{position:absolute}
-.copy{position:absolute;top:29%;left:10%}
-h1{font:400 min(5.35vw,9vh)/1.24 Jeju,serif;letter-spacing:-.055em;margin:0}
-h1 span{position:relative;display:inline-block}
-h1 svg{position:absolute;left:0;width:104%;bottom:-.08em;fill:#ee8129}
-p{font-size:clamp(16px,1.32vw,22px);letter-spacing:-.05em;margin:1.15em 0 1.9em;line-height:1.5}
-.action{display:inline-flex;align-items:center;gap:20px;padding:0 26px;height:56px;color:white;background:#153f3d;border-radius:36px;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.03em;transition:transform .2s,background .2s}
-.action:hover{transform:translateY(-2px);background:#0b5650}
-[data-scene=night] .action{background:#fff8ea;color:#162f34}
+:root{--ink:#123d3b;--paper:#fffaf0;--orange:#f58224;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+button,a,summary{cursor:pointer;touch-action:manipulation;color:inherit;border:none;background:none;padding:0;font:inherit;letter-spacing:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #e66b16;outline-offset:5px}
 svg{display:block}
-#next{font-size:14px;margin-top:12px;max-width:85vw;overflow-wrap:anywhere}
-footer{position:absolute;inset:auto 0 0;padding:9svh 5% 4svh;display:flex;align-items:center;justify-content:space-between;color:white;background:linear-gradient(transparent,#080d10a6);pointer-events:none}
-.place{display:flex;align-items:center;gap:9px;font:italic 18px Georgia,serif}
-.times{display:flex;gap:5px;pointer-events:auto}
-.times button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .25s}
-.times button:hover{background:#ffffff30}
-.times [aria-pressed=true]{background:#fffaf0;color:#223632}
+h1,h2,p{margin:0}
+.hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:510px;overflow:hidden;background:linear-gradient(#86bcec,#dfedf6 65%);transition:background .6s,color .6s}
+[data-scene=dusk] .hero{background:linear-gradient(#9faed8,#ffc698 68%)}
+[data-scene=night] .hero{background:linear-gradient(#08132d,#203557);color:var(--paper)}
+.landscape{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,145svh);height:100%;z-index:-1}
+.photo{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .65s;pointer-events:none}
+.day,[data-scene=dusk] .dusk,[data-scene=night] .night,.wind{opacity:1}
+header,.bar,footer,.brand,.controls,.times,.place,.eyebrow,#history,.action,.actions,.tricks,.platform{display:flex;align-items:center}
+header,.bar,footer{justify-content:space-between;padding-inline:5%}
+header{padding-top:4svh}
+.brand{font:bold clamp(21px,2vw,32px) Georgia,serif;letter-spacing:-.055em;gap:9px}
+#history{background:#fffdf4ed;color:var(--ink);font-size:14px;gap:9px;padding:10px 17px;border-radius:25px;box-shadow:0 3px 15px #25433712}
+#history:hover{background:white}
+#version{font-weight:700;display:flex;align-items:center;gap:7px;border-right:1px solid #17403d40;padding-right:12px}
+#version:before{content:"";width:7px;height:7px;background:#e97519;border-radius:50%}
+.copy{position:absolute;top:41%;left:9%;transform:translateY(-50%)}
+.eyebrow{font:bold 12px/1.4 Arial,sans-serif;letter-spacing:.19em;gap:10px}
+h1{font:400 min(5.65vw,8.8svh)/1.26 Jeju,serif;letter-spacing:-.055em;margin:.26em 0 .5em}
+h1 span{position:relative;display:inline-block}
+h1 svg{position:absolute;left:0;width:104%;bottom:-.1em;fill:var(--orange)}
+h1 svg+svg{left:97%;bottom:76%;width:29%}
+.copy p{font-size:clamp(16px,1.43vw,23px);letter-spacing:-.05em}
+.actions{gap:12px;margin-top:clamp(20px,3.4svh,43px)}
+.action{justify-content:center;gap:17px;padding:0 26px;height:56px;color:white;background:var(--ink);border-radius:36px;font-size:17px;font-weight:600;transition:transform .2s,background .2s;box-shadow:0 6px 20px #1637391a}
+.action:hover,.tricks button:hover{transform:translateY(-2px)}
+.action:hover{background:#075951}
+:is(#update,#share){background:#fffcf1c9;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff87}
+:is(#update,#share):hover{background:white}
+.platform{margin-top:16px;gap:8px;font-size:13px;font-weight:600;width:fit-content;padding:5px 13px;background:#ffffffe0;color:var(--ink);border-radius:30px}
+[data-scene=night] :is(#copy,#go){background:#ffae50;color:#122f33}
+#next{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 18px;font-size:14px;width:max-content;max-width:94vw;box-shadow:0 4px 20px #18393938}
+#next:empty{display:none}
+#next input{display:block;border:1px solid #abc;width:min(76vw,340px);font-size:16px;margin:6px 0;padding:6px}
+.cat{position:absolute;left:70%;bottom:21%;width:min(27%,39svh,398px);transform:translateX(-50%);-webkit-tap-highlight-color:transparent}
+.actor,.actor img,.actor canvas{width:100%;display:block;user-select:none;pointer-events:none}
+.actor{position:relative}
+.actor canvas{position:absolute;inset:0;height:100%}
+.actor canvas[hidden]{display:none}
+.actor:has(canvas:not([hidden])) img{visibility:hidden}
+.cat .actor{filter:sepia(.075) brightness(.97);transition:filter .65s}
+.cat:before,.cat:after,.demo:before{content:"";position:absolute;bottom:-3%;left:-6%;width:112%;height:21%;background:radial-gradient(ellipse closest-side,#1a110bf7,#20120777 66%,transparent);z-index:-1}
+.cat:after{bottom:1%;height:11%;left:8%;width:84%}
+[data-scene=dusk] .cat .actor{filter:sepia(.29) brightness(.94)}
+[data-scene=night] .cat .actor{filter:brightness(.84) saturate(.78) drop-shadow(-3px -3px 8px #c6e0ff30)}
+.hint{position:absolute;right:87%;top:14%;transform:rotate(-10deg);font:clamp(18px,1.7vw,30px) Hand,sans-serif;white-space:nowrap}
+.cat:hover .hint,.cat:focus-visible .hint{color:#9a3d05}
+[data-scene=night] .cat:hover .hint{color:#ffbd71}
+.bar{position:absolute;inset:auto 0 0;height:19%;padding-top:3%;color:white;background:linear-gradient(transparent,#080d10b8)}
+.place{gap:8px;font:italic 18px Georgia,serif}
+.explore{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:600}
+.explore svg{transition:transform .25s}
+.explore:hover svg{transform:translateY(4px)}
+.controls{gap:10px}
+.times,#pause{border-radius:50px;background:#12282882;backdrop-filter:blur(12px);border:1px solid #ffffff5c;padding:4px}
+.controls button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .25s}
+.controls button:not([aria-pressed=true]):hover{background:#ffffff38}
+.controls #pause{width:52px;height:52px}
+.times [aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .times svg{width:23px;height:23px}
+#meet,.help{width:min(86%,1110px);margin:auto;display:grid;align-items:center;grid-template-columns:1fr 1.08fr;gap:9%;padding-block:clamp(80px,9vw,155px)}
+.postcard{position:relative;isolation:isolate;box-shadow:0 15px 40px #4b32191c,0 0 0 1px #5839130a;border:14px solid white;transform:rotate(-3deg);aspect-ratio:500/422}
+.postcard>svg{width:100%;height:100%;position:absolute}
+.stamp{position:absolute;right:-7%;top:-9%;color:#b24c17;font:bold 11px/1.25 Georgia,serif;letter-spacing:.14em;display:grid;place-content:center;text-align:center;transform:rotate(16deg);border:4px double;border-radius:50%;width:21%;aspect-ratio:1;background:#fff3d7}
+.demo.actor{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);height:76%;width:auto;aspect-ratio:412/668;isolation:isolate}
+.demo img{height:100%}
+.demo:before{height:10%;bottom:2%;opacity:.58}
+h2{font:400 clamp(30px,3.2vw,50px)/1.4 Jeju,serif;letter-spacing:-.06em}
+.intro h2{margin:16px 0 20px}
+.intro p,.help p{color:#43605b;line-height:1.9}
+.tricks{gap:8px;margin:30px 0 15px}
+.tricks button{border-radius:40px;border:1px solid #bfcac2;padding:10px 22px;font-weight:600;transition:transform .2s}
+.tricks [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#reaction{font-size:15px;color:#995020}
+.help{border-top:1px solid #ced6cb;align-items:start;padding-block:7vw}
+details{border-bottom:1px solid #ced6cb}
+summary{list-style:none;padding:21px 0;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:24px Georgia}
+details[open] summary:after{content:"−"}
+details p{padding-bottom:22px}
+footer{padding-block:28px;background:var(--ink);color:var(--paper);font-size:14px}
+footer span{font:18px Georgia}
 @media(min-aspect-ratio:21/10){
-.landscape{height:112%;bottom:-5%}
-.copy{top:20%}
+ .landscape{height:110%;bottom:-4%}
+ .cat{left:66%}
+ .copy{left:14%}
 }
 @media(max-aspect-ratio:6/5){
-.landscape{width:max(109svh,125%);height:63%;left:50%}
-.photo{left:-5%;mask-image:linear-gradient(transparent,#000 23%)}
-.cat{left:50%;width:min(35%,64vw);bottom:21%}
-.brand{top:4%;left:50%;transform:translateX(-50%);font-size:21px}
-.brand img{width:30px}
-.copy{top:15%;left:0;width:100%;text-align:center}
-h1{font-size:min(10.7vw,7.4svh)}
-p{margin:1em 0 1.45em;font-size:clamp(15px,3.8vw,20px)}
-.action{height:50px;font-size:15px}
-#next{margin:10px auto}
-footer{padding:6svh 5% 3svh}
-.place{font-size:15px}
+ .hero{min-height:560px}
+ .landscape{width:max(111svh,125%);height:65%}
+ .photo{left:-5%;mask-image:linear-gradient(transparent,#000 27%)}
+ .cat{left:50%;width:min(52vw,28svh,360px);bottom:20%}
+ .hint{top:0;right:85%}
+ .copy{top:12%;left:0;transform:none;width:100%;text-align:center}
+ .eyebrow,.actions{justify-content:center}
+ .platform svg{width:13px}
+ .platform{margin:12px auto 0;background:transparent;color:inherit;font-size:13px}
+ h1{font-size:min(10.4vw,7.2svh);margin:.27em 0 .46em}
+ .copy p{font-size:clamp(15px,3.9vw,20px)}
+ .actions{margin-top:2.6svh}
+ .action{height:50px;font-size:15px}
+ .bar{height:12%;padding-top:0}
+ .explore{left:5%;transform:none;gap:3px;font-size:14px}
+ .controls{margin-left:auto;gap:6px}
+ .place{display:none}
+ .brand{font-size:21px;gap:5px}
+ .brand svg{width:37px}
+ header{padding-top:3svh}
 }
-@media(max-height:600px) and (min-aspect-ratio:6/5){
-main{min-height:360px}
-.brand{font-size:18px;top:3%}.brand img{width:26px}
-.copy{top:22%;left:7%}p{font-size:14px;margin:.7em 0 1em}
-.action{height:44px;font-size:14px}footer{padding-bottom:2vh}
+@media(max-width:900px){
+ #meet,.help{grid-template-columns:1fr;gap:42px;text-align:center;max-width:540px;padding-block:70px}
+ .postcard{width:min(90%,390px);margin:auto;border-width:10px}
+ .intro br{display:none}
+ .tricks,.intro .eyebrow{justify-content:center}
+ .help{text-align:left;gap:15px}
+ .stamp{font-size:9px}
+ .tricks button{padding:10px 16px;font-size:15px}
+ #history{font-size:13px;padding:9px 13px;gap:5px}
+ #version{display:none}
+ .actions{gap:8px}
+ .action{gap:10px;padding:0 17px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.actions{display:flex;gap:12px}
-:is(#update,#share){background:#ffffff80;color:#153f3d;box-shadow:inset 0 0 0 1px #153f3d88}
-:is(#update,#share):hover{background:#fffc}
-[data-scene=night] :is(#update,#share){color:white;background:#12263680;box-shadow:inset 0 0 0 1px #ffffffab}
-#next{display:table;background:#fffdf2ed;color:#163739;border-radius:8px;padding:7px 11px;font-size:13px}
-#next:empty{display:none}
-@media(max-aspect-ratio:6/5){.actions{justify-content:center}}
-@media(max-width:650px){.action{gap:10px;padding:0 17px}.actions{gap:9px}}
-#history{display:flex;align-items:center;gap:12px;margin-top:17px;padding:9px 15px;border-radius:30px;background:#fffdf0de;color:#153f3d;font-size:14px;letter-spacing:-.035em}
-#history:hover{background:white}
-#version{font-weight:600;border-right:1px solid #153f3d44;padding-right:12px}
+@media(max-width:550px){
+ .eyebrow{font-size:10px}
+ .eyebrow svg{width:23px}
+ .hint{right:74%;top:-12%;font-size:17px}
+ .controls button{width:39px;height:39px}
+ .controls #pause{width:47px;height:47px}
+ .times svg{width:21px}
+ .cat{width:min(56vw,28svh)}
+}
+@media(max-width:365px){
+ .action,.tricks button{font-size:14px;padding-inline:12px;gap:6px}
+ .explore{font-size:12px}
+ .bar{padding-inline:3%}
+ .brand{font-size:18px}
+ .hint{right:70%}
+}
+@media(max-height:680px) and (min-aspect-ratio:6/5){
+ .hero{min-height:350px}
+ .brand svg{width:33px}
+ header{padding-top:2svh}
+ .copy{top:43%;left:7%}
+ .copy p{font-size:14px}
+ .action{height:43px;font-size:14px;padding-inline:16px}
+ .platform{margin-top:9px;font-size:12px}
+ .actions{margin-top:12px}
+ .bar{padding-top:2%}
+ .hint{font-size:16px}
+ .controls button{width:36px;height:36px}
+ .controls #pause{width:46px;height:46px}
+}
+@media(max-height:690px) and (max-aspect-ratio:6/5){
+ .copy{top:12%}
+ .action{height:44px}
+ .platform{margin-top:6px}
+ .landscape{height:62%}
+ .photo{mask-image:linear-gradient(transparent 8%,#000 32%)}
+ .controls button{width:35px;height:35px}
+ .controls #pause{width:44px;height:44px}
+}
+@media(max-height:450px) and (min-aspect-ratio:6/5){
+ .bar{padding-top:0}
+ .hint{top:2%}
+ .copy .eyebrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
 #notes{border:0;border-radius:22px;padding:0;background:#fffdf6;color:#193d39;width:min(440px,90vw);max-height:85svh;box-shadow:0 20px 80px #102d3833}
 #notes::backdrop{background:#10263266;backdrop-filter:blur(5px)}
 #notes article{padding:32px}
@@ -103,50 +207,95 @@ main{min-height:360px}
 #notes li{padding:4px 0}
 #notes li::marker{color:#e58121}
 
-@media(max-aspect-ratio:6/5){#history{margin:12px auto 0;font-size:13px}}
-@media(max-height:520px){#history{margin-top:7px;font-size:12px}#next{position:fixed;top:0;left:50%;transform:translateX(-50%)}}
-.wind{opacity:1;pointer-events:none}
-#next input{display:block;background:white;color:#123937;border:1px solid #abc;width:min(72vw,330px);font-size:16px;margin:6px 0;padding:6px}
-@media(max-width:360px){.action{font-size:14px;padding:0 12px;gap:6px}}
-.cat img{transition:filter .65s}
-.cat .lit{position:absolute;inset:0;opacity:0;transition:opacity .65s;mask-image:linear-gradient(140deg,#000 20%,#0006 58%,transparent 85%)}
-[data-scene=night] .cat img:first-child{filter:url(#moonlight)}
-[data-scene=night] .cat .lit{opacity:.92;filter:brightness(.96) saturate(.84)}
-[data-scene=dusk] .cat .lit{opacity:.8;filter:sepia(.45) brightness(1.08)}
-@media(max-width:360px){.copy p{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" class="filters" aria-hidden="true"><filter id="moonlight" color-interpolation-filters="sRGB"><feColorMatrix values=".54 0 0 0 0  0 .64 0 0 0  0 0 .83 0 0  0 0 0 1 0"/></filter></svg>
-<main data-scene="day">
-<img hidden id="foreground" src="jeju-day.webp" alt=""><img hidden id="coast" src="coast.png" alt="">
+<main id="top" data-scene="day">
+<section class="hero" aria-labelledby="headline">
 <div class="landscape">
- <img class="photo day" src="coast-day.webp" alt="제주 바다와 귤나무가 보이는 돌담" fetchpriority="high">
+ <img class="photo day" src="coast-day.webp" alt="귤나무 너머로 보이는 제주 바다와 돌담" fetchpriority="high">
  <img class="photo dusk" src="coast-dusk.webp" alt="" fetchpriority="low">
  <img class="photo night" src="coast-night.webp" alt="" fetchpriority="low">
- <button class="cat" aria-label="꾸리 울음소리 듣기"><img src="cat/gguri.webp" alt="앞발을 모은 삼색 고양이 꾸리" draggable="false"><img class="lit" src="cat/gguri.webp" alt="" draggable="false"></button>
+ <button class="cat" aria-label="꾸리 울음소리 듣기">
+  <span class="actor"><img src="cat/loaf.webp" alt="하얀 앞발을 모은 꾸리" draggable="false"><canvas width="418" height="374" hidden></canvas></span>
+  <span class="hint" aria-hidden="true" hidden>야옹! ♥</span>
+ </button>
 </div>
-<div class="brand"><img src="icon.png" width="36" height="36" alt="">Gguri Pet</div>
-<section class="copy">
-<h1>제주도 사는 <span>꾸리<svg viewBox="0 0 154 13" aria-hidden="true"><path d="M1 9Q65 -5 151 4Q156 7 149 8Q86 5 7 12Z"/></svg></span></h1>
-<p>Windows 64비트 바탕화면에서 함께 지내는 삼색 고양이</p>
-<div class="actions"><a class="action" id="go" href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe"><span>다운로드</span>
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 54 46" width="48" aria-hidden="true">
+  <path d="M6 21 8 4Q10 0 22 11Q27 10 33 11Q44 1 46 4L48 21C60 50-6 50 6 21Z" fill="#fffaf0"/>
+  <path d="M6 21 8 4Q10 0 22 11L18 19Q13 24 6 21" fill="#334747"/>
+  <path d="M32 11Q44 1 46 4L48 21Q36 27 32 11" fill="#ff9b35"/>
+  <g stroke="currentColor" stroke-linecap="round" fill="none"><path d="M18 24v2m18-2v2" stroke-width="3.5"/><path d="M22 30q3 3 5-1 2 4 5 1M2 27l8 1m-7 6 7-2m34-4 8-1m-8 5 7 2" stroke-width="1.8"/></g>
+ </svg>Gguri Pet</div>
+ <button id="history" aria-haspopup="dialog" aria-controls="notes"><span id="version">버전 확인 중</span><span>업데이트 내역</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 5-5 5"/></svg></button>
+</header>
+<div class="copy">
+ <div class="eyebrow"><svg viewBox="0 0 34 32" width="29" aria-hidden="true"><path d="M17 11Q13 0 1 4q5 8 16 7M17 11Q22 2 32 3q-4 7-15 8" fill="#28765a"/><path d="M17 10C-3 4-4 34 17 31c20 2 20-26 0-21" fill="#ff9022"/><path d="M9 15q-2 1-2 4" stroke="#ffdf93" stroke-width="3" fill="none" stroke-linecap="round"/></svg>FROM JEJU ISLAND</div>
+ <h1 id="headline">제주도 사는 <span>꾸리<svg viewBox="0 0 159 17" aria-hidden="true"><path d="M1 12Q65 -5 155 6Q160 10 151 10Q86 6 7 16Z"/></svg><svg viewBox="0 0 44 43" aria-hidden="true"><path d="M3 23Q0 -4 7 1Q11 2 6 22ZM15 26Q31 -1 34 7Q36 10 18 28ZM20 36Q46 25 43 33Q42 37 20 39Z"/></svg></span></h1>
+ <p>내 바탕화면에서 함께 지내는 작은 고양이</p>
+ <div class="actions"><a class="action" id="go" href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe"><span>다운로드</span>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <a class="action" id="update" href="https://github.com/gkswldn5829-wq/gguripet/releases/latest/download/GguriPet-Setup.exe">업데이트
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3L4 10m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg></a></div>
-<button id="history" aria-haspopup="dialog" aria-controls="notes"><span id="version">버전 확인 중</span>업데이트 내역 <span aria-hidden="true">›</span></button>
-<div id="next" role="status"></div>
-</section>
-<footer>
-<div class="place"><svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 15 4 10a8 8 0 1 1 16 0q0 5-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Jeju Island</div>
-<div class="times" role="group" aria-label="제주의 시간대">
+
+ <div class="platform"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"><path d="M0 0h7v7H0zm8 0h7v7H8zM0 8h7v7H0zm8 0h7v7H8z"/></svg>Windows 64비트 전용</div>
+</div>
+<div class="bar">
+ <div class="place"><svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22S4 15 4 10a8 8 0 1 1 16 0q0 5-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Jeju Island</div>
+
+ <a href="#meet" class="explore">꾸리랑 놀아보기<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 2 8 7 8-7"/></svg></a>
+ <div class="controls">
+ <div class="times" role="group" aria-label="제주의 시간대">
 <button data-time="day" aria-label="낮" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <button data-time="dusk" aria-label="노을" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M2 16h20M6 20h12M6 16a6 6 0 0 1 12 0M12 4v2M4 8l1.5 1.5M20 8l-1.5 1.5"/></svg></button>
 <button data-time="night" aria-label="밤" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg></button>
 </div>
-</footer>
+
+ <button id="pause" aria-label="움직임 멈추기"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
+ </div>
+</div>
+</section>
+<section id="meet" aria-labelledby="meet-title">
+ <div class="postcard">
+  <svg viewBox="0 0 500 422" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <rect width="500" height="422" fill="#bfe3ed"/>
+   <circle cx="388" cy="105" r="49" fill="#fff3c4"/>
+   <path d="M-10 160q15-22 52-16c15-36 68-37 78-8q31-4 42 24M340 228q17-21 43-18c23-30 75-40 89-6q23-8 41 24" fill="#fffdf1"/>
+   <path d="M-10 290Q78 241 96 218Q110 211 135 232Q183 278 311 287M310 302Q374 261 399 269Q463 240 502 241V302" fill="#629d91"/>
+   <path d="M0 289H500V422H0" fill="#6dc4c3"/>
+   <path stroke="#fffc" stroke-width="3" stroke-linecap="round" d="M45 310h64m-8 22h34m245-26h35m-12 12h60m-98 17h24M4 354h65"/>
+   <path d="M0 362Q227 348 500 369V422H0" fill="#fae1b9"/>
+   <g fill="none" stroke="#305654" stroke-linecap="round" stroke-width="3"><path d="M78 66q9-2 15 8 3-10 14-10M120 94q6-1 10 6 3-8 10-8"/></g>
+  </svg>
+  <div class="demo actor"><img src="cat/hello.webp" alt="앉아서 인사하는 꾸리" loading="lazy"><canvas hidden></canvas></div>
+  <div class="stamp">JEJU<br>✳<br>ISLAND</div>
+ </div>
+ <div class="intro">
+  <div class="eyebrow">MEET GGURI</div>
+  <h2 id="meet-title">꾸리랑 놀아볼까요?</h2>
+  <p>작업표시줄을 따라 걷다가 창 위에 올라가 쉬기도 해요.<br>바탕화면에 오기 전에 여기서 먼저 인사해 보세요.</p>
+  <div class="tricks" role="group" aria-label="꾸리 반응 미리보기">
+   <button data-clip="hello" aria-pressed="true">꾸리야!</button>
+   <button data-clip="blink" aria-pressed="false">눈인사</button>
+   <button data-clip="nose" aria-pressed="false">코 톡</button>
+  </div>
+  <p id="reaction" aria-live="polite">이름을 부르면 “야옹!” 하고 대답해요.</p>
+ </div>
+</section>
+<section class="help" aria-labelledby="help-title">
+ <h2 id="help-title">꾸리와 함께 살기</h2>
+ <div>
+  <details><summary>어떻게 설치하나요?</summary><p>Windows 64비트 PC에서 다운로드를 누른 뒤 GguriPet-Setup.exe를 열어 주세요. 휴대폰으로 보고 있다면 PC용 링크를 복사해 컴퓨터에서 열어 주세요.</p></details>
+  <details><summary>업데이트하면 꾸리의 설정은 그대로인가요?</summary><p>네. 설치와 업데이트에 같은 파일을 사용해요. 업데이트를 누르고 받은 파일을 실행하면 기존 설정과 꾸리의 상태가 유지돼요.</p></details>
+  <details><summary>작업할 때 잠시 숨길 수 있나요?</summary><p>Alt + G를 누르면 꾸리가 숨고, 다시 누르면 돌아와요. 꾸리를 마우스 오른쪽 버튼으로 클릭하면 크기와 표시 방법도 바꿀 수 있어요.</p></details>
+ </div>
+</section>
+<footer><span>© Gguri Pet</span><a href="#top">처음으로 ↑</a></footer>
 </main>
+
+<div id="next" role="status"></div>
 <dialog id="notes" aria-labelledby="title"><article>
 <button aria-label="닫기" autofocus>×</button>
 <h2 id="title">업데이트 내역</h2><time></time>
@@ -159,8 +308,19 @@ for(const button of times) button.onclick=()=>{
  for(const item of times) item.setAttribute('aria-pressed',item===button);
 };
 const voice=new Audio('cat/meow.mp3');
-document.querySelector('.cat').onclick=()=>voice.play().catch(()=>{});
+function speak(){voice.currentTime=0;voice.play().catch(()=>{})}
+const cat=document.querySelector('.cat'),hint=cat.querySelector('.hint');
+let greeting;
+cat.onclick=()=>{
+ speak();hint.hidden=false;clearTimeout(greeting);
+ greeting=setTimeout(()=>hint.hidden=true,1700);
+};
 const update=document.querySelector('#update'), link=document.querySelector('#go'), statusLine=document.querySelector('#next');
+let dismiss;
+new MutationObserver(()=>{
+ clearTimeout(dismiss);
+ if(statusLine.textContent&&!statusLine.querySelector('input'))dismiss=setTimeout(()=>statusLine.replaceChildren(),4400);
+}).observe(statusLine,{childList:true});
 const mobile=navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent);
 if(!mobile&&/Windows NT/.test(navigator.userAgent)){
  update.onclick=()=>statusLine.textContent='GguriPet-Setup.exe를 열면 기존 설정을 유지하며 업데이트해요.';
@@ -204,7 +364,7 @@ const latest='https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/late
 const notes=document.querySelector('#notes');
 const label=document.querySelector('#version');
 const savedKey='gguri-release-v1';
-const fallback={"tag_name":"v1.2.8","published_at":"2026-12-24T15:00:49Z","body":"- \"꾸리야\"라고 부르면 언제나 \"야옹!\" 하고 대답해요.\n- 미리, 유리, 채리를 부르면 하는 반응이 하나씩 늘었어요.\n- 캣타워 기둥을 긁고, 더 부드럽게 오르내려요.\n- 코를 누르면 이마를 내밀어 인사해요.\n- 기지개와 몸 털기를 새 모습으로 바꿨어요.\n- 물그릇과 간식이 작업표시줄에 가려지지 않아요.\n- 리모컨을 새로 정리했어요. 모서리를 끌면 크기가 바뀌어요.\n- 우클릭 메뉴에서 꾸리 크기를 바로 조절할 수 있어요."};
+const fallback={"tag_name":"v1.2.8-setup.1","published_at":"2026-12-24T16:45:56Z","body":"- 설치 창에 제주 바다와 귤나무, 꾸리의 발바닥 진행 표시를 담았어요.\n- 처음 설치할 때와 업데이트하거나 같은 버전을 다시 설치할 때의 안내를 구분했어요.\n- 꾸리 사진과 프로그램 아이콘은 그대로예요.\n- 앱은 v1.2.8 그대로예요. 이미 사용 중이라면 다시 설치할 필요가 없어요."};
 function showRelease(release,verified){
  const version=release.tag_name.split('-setup.')[0];
  const date=new Date(release.published_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
@@ -248,13 +408,151 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 document.querySelector('#history').onclick=()=>{refresh();notes.showModal()};
 notes.querySelector('button').onclick=()=>notes.close();
 notes.onclick=e=>{if(e.target===notes)notes.close()};
+// The app stores color and a separate grayscale matte in one VP9 frame.
+// Pass the decoded frame straight to the GPU without reading pixels back to JS.
+const clips={
+ loaf:{width:418,height:374,alphaY:400},
+ hello:{width:412,height:668,alphaY:688,text:'이름을 부르면 “야옹!” 하고 대답해요.'},
+ blink:{width:412,height:664,alphaY:688,text:'마음이 편해지면 천천히 눈을 감았다 떠요.'},
+ nose:{width:410,height:686,alphaY:704,text:'코를 톡 누르면 이마를 내밀며 인사해요.'}
+};
+const hero=document.querySelector('.hero');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const pause=document.querySelector('#pause');
+let paused=motion.matches;
+let heroVisible=true;
+const canPlay=()=>!paused&&!document.hidden&&!notes.open;
+const syncScene=()=>document.dispatchEvent(new Event('scenechange'));
+function setPaused(value){
+ paused=value;
+ const name=paused?'움직임 재생':'움직임 멈추기';
+ pause.setAttribute('aria-label',name);
+ pause.title=name;
+ pause.querySelector('path').setAttribute('d',paused?'M5 2L18 10 5 18Z':'M4 3h4v14H4zm8 0h4v14h-4z');
+ syncScene();
+}
+pause.onclick=()=>setPaused(!paused);
+motion.addEventListener('change',()=>setPaused(motion.matches));
+document.addEventListener('visibilitychange',syncScene);
+new MutationObserver(syncScene).observe(notes,{attributes:true,attributeFilter:['open']});
+new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;syncScene()}).observe(hero);
+setPaused(paused);
+
+function makeRenderer(surface){
+ const gl=surface.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+ if(!gl)return;
+ const program=gl.createProgram();
+ function compile(type,source){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,source);gl.compileShader(s);
+  gl.attachShader(program,s);
+ }
+ compile(gl.VERTEX_SHADER,`attribute vec2 point;
+ varying vec2 uv;
+ void main(){uv=vec2(point.x,-point.y)*.5+.5;gl_Position=vec4(point,0.,1.);}`);
+ compile(gl.FRAGMENT_SHADER,`precision highp float;
+ varying vec2 uv;
+ uniform sampler2D frame;
+ uniform vec2 layoutUV;
+ void main(){
+  vec2 p=vec2(uv.x,uv.y*layoutUV.x);
+  float alpha=texture2D(frame,p+vec2(0.,layoutUV.y)).r;
+  vec3 rgb=texture2D(frame,p).rgb;
+  // Remove pink spill from the source matte at the edge of white fur.
+  float edge=1.-smoothstep(.55,.98,alpha);
+  rgb.g=mix(rgb.g,max(rgb.g,min(rgb.r,rgb.b)),edge);
+  gl_FragColor=vec4(rgb,clamp((alpha-.045)/.93,0.,1.));
+ }`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+ gl.useProgram(program);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const point=gl.getAttribLocation(program,'point');
+ gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+ const layout=gl.getUniformLocation(program,'layoutUV');
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ return (video,clip)=>{
+  if(surface.width!==clip.width||surface.height!==clip.height){
+   surface.width=clip.width;surface.height=clip.height;
+   gl.viewport(0,0,clip.width,clip.height);
+  }
+  gl.uniform2f(layout,clip.height/video.videoHeight,clip.alphaY/video.videoHeight);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,video);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  surface.hidden=false;
+ };
+}
+function actor(selector,initial,loop){
+ const box=document.querySelector(selector);
+ const surface=box.querySelector('canvas'),poster=box.querySelector('img');
+ let visible=false,name=initial,video,render,failed=false;
+ function stop(){
+  video?.pause();
+  video=null;
+  surface.hidden=true;
+ }
+ surface.addEventListener('webglcontextlost',()=>{failed=true;stop()});
+ function sync(){
+  if(!visible||!canPlay()||failed){video?.pause();return}
+  if(!video){
+   const v=document.createElement('video');
+   if(!v.canPlayType('video/webm; codecs="vp9"')){failed=true;return}
+   render??=makeRenderer(surface);
+   if(!render){failed=true;return}
+   video=v;
+   v.loop=loop;v.muted=true;v.playsInline=true;
+   v.onerror=()=>{if(v===video){failed=true;stop()}};
+   v.src='cat/'+name+'.webm';
+   // Keep one display clock, including across loop boundaries and rebuffering.
+   // Limit texture uploads on high-refresh panels to the 60 Hz source cadence.
+   let tick=0,deadline=0;
+   function paint(now){
+    tick=0;
+    if(v!==video||v.paused)return;
+    if(v.readyState>=2&&now>=deadline-3){
+     render(v,clips[name]);
+     deadline=(now-deadline>12?now:deadline)+1000/60;
+    }
+    tick=requestAnimationFrame(paint);
+   }
+   v.onplaying=()=>{if(!tick&&v===video)tick=requestAnimationFrame(paint)};
+   v.onpause=()=>{cancelAnimationFrame(tick);tick=0};
+  }
+  if(video.paused&&!video.ended){
+   const active=video;
+   active.play().catch(e=>{if(active===video&&e.name!=='AbortError')stop()});
+  }
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(box);
+ document.addEventListener('scenechange',sync);
+ return next=>{
+  stop();name=next;failed=false;
+  poster.src='cat/'+name+'.webp';
+  poster.alt=clips[name].text;
+  sync();
+ };
+}
+actor('.cat .actor','loaf',true);
+const react=actor('.demo','hello',false);
+const tricks=document.querySelectorAll('.tricks button');
+for(const btn of tricks)btn.onclick=()=>{
+ const name=btn.dataset.clip;
+ for(const b of tricks)b.setAttribute('aria-pressed',b===btn);
+ document.querySelector('#reaction').textContent=clips[name].text;
+ react(name);
+ if(name==='hello')speak();
+};
+
 // Use the photograph's UV coordinates so the horizon and the stone wall stay still.
 const landscape=document.querySelector('.landscape');
 const canvas=document.createElement('canvas');
 canvas.hidden=true;canvas.className='photo wind';
 canvas.setAttribute('aria-hidden','true');
 landscape.insertBefore(canvas,document.querySelector('.cat'));
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
+
 async function breeze(){
  const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
  if(!gl)return;
@@ -391,7 +689,7 @@ async function breeze(){
  gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
  const time=gl.getUniformLocation(program,'t');
  const weights=gl.getUniformLocation(program,'weights');
- const images=[document.querySelector('#foreground'),document.querySelector('#coast')];
+ const images=['jeju-day.webp','coast.png'].map(url=>{const img=new Image();img.src=url;return img});
  const names=['daylight','coast'];
  await Promise.all(images.map(img=>img.decode()));
  images.forEach((img,index)=>{
@@ -407,10 +705,11 @@ async function breeze(){
  let current=target(),from=current,to=current,start=-1000;
  let frame,clock=0,last=0;
  function draw(now){
-  const moving=!motion.matches&&!document.hidden&&!notes.open;
-  if(moving&&last)clock+=Math.min(.05,(now-last)/1000);
+  const moving=canPlay()&&heroVisible;
+  if(moving&&last&&now-last<32){frame=requestAnimationFrame(draw);return}
+  if(moving&&last)clock+=Math.min(.1,(now-last)/1000);
   last=moving?now:0;
-  const progress=motion.matches?1:Math.min(1,Math.max(0,(now-start)/650));
+  const progress=!moving?1:Math.min(1,Math.max(0,(now-start)/650));
   const k=progress*progress*(3-2*progress);
   current=from.map((v,i)=>v+(to[i]-v)*k);
   gl.uniform3fv(weights,current);
@@ -420,12 +719,12 @@ async function breeze(){
   if(moving)frame=requestAnimationFrame(draw);
  }
  function sync(){
-  cancelAnimationFrame(frame);
+  cancelAnimationFrame(frame);last=0;
   if(gl.isContextLost()){canvas.hidden=true;return}
   draw(performance.now());
  }
  function resize(){
-  const scale=Math.min(Math.max(1.25,devicePixelRatio),3200/landscape.clientWidth,1800/landscape.clientHeight);
+  const scale=Math.min(devicePixelRatio,1920/landscape.clientWidth,1152/landscape.clientHeight);
   canvas.width=Math.round(landscape.clientWidth*scale);
   canvas.height=Math.round(landscape.clientHeight*scale);
   gl.viewport(0,0,canvas.width,canvas.height);
@@ -434,12 +733,16 @@ async function breeze(){
  }
  resize();new ResizeObserver(resize).observe(landscape);
  new MutationObserver(()=>{from=current;to=target();start=performance.now();sync()}).observe(main,{attributes:true,attributeFilter:['data-scene']});
- new MutationObserver(sync).observe(notes,{attributes:true,attributeFilter:['open']});
- document.addEventListener('visibilitychange',sync);
- motion.addEventListener('change',sync);
+ document.addEventListener('scenechange',sync);
  canvas.addEventListener('webglcontextlost',sync);
 }
-breeze().catch(()=>{canvas.hidden=true});
+function startBreeze(){
+ if(!canPlay()||!heroVisible||navigator.connection?.saveData)return;
+ document.removeEventListener('scenechange',startBreeze);
+ breeze().catch(()=>{canvas.hidden=true});
+}
+document.addEventListener('scenechange',startBreeze);
+startBreeze();
 </script>
 </body>
 </html>
