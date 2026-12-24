@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-cxR++VYKYVg0rUvlBtC8bnYsrK4q05ZyW3OLU26FiG4='; style-src 'sha256-ZJpqO3MRLK5MU19d7RZTMrUPBbpnqGlKi/JgLALe0bA='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-YF+n+z7ljHTxQmokdON1XeOqS1h39hFWjaszHpxZdcM='; style-src 'sha256-ZJpqO3MRLK5MU19d7RZTMrUPBbpnqGlKi/JgLALe0bA='; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/latest; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주도 사는 꾸리</title>
 <meta name="description" content="컴퓨터 화면에서 함께 지내는 고양이, 꾸리. 설치와 업데이트.">
@@ -204,7 +204,7 @@ const latest='https://api.github.com/repos/gkswldn5829-wq/gguripet/releases/late
 const notes=document.querySelector('#notes');
 const label=document.querySelector('#version');
 const savedKey='gguri-release-v1';
-const fallback={"tag_name":"v1.2.8","published_at":"2026-12-24T15:00:49Z","body":"- \"꾸리야\"라고 부르면 언제나 \"야옹!\" 하고 대답해요.\n- 미리, 유리, 채리를 부르면 하는 반응이 하나씩 늘었어요. 이마 콩, 발라당, 수다예요.\n- 캣타워 기둥을 앞발로 긁어요. 기둥을 누르면 바로 와서 긁어요.\n- 캣타워에 뛰어오르고 내려오는 모습이 더 부드러워졌어요.\n- 코를 누르면 이마를 내밀어 인사해요.\n- 기지개와 몸 털기를 새 모습으로 바꿨어요.\n- 물그릇과 간식이 작업표시줄에 가려지지 않아요.\n- 리모컨을 새로 정리했어요. 모서리를 끌면 크기가 바뀌어요.\n- 우클릭 메뉴에서 꾸리 크기를 바로 조절할 수 있어요."};
+const fallback={"tag_name":"v1.2.8","published_at":"2026-12-24T15:00:49Z","body":"- \"꾸리야\"라고 부르면 언제나 \"야옹!\" 하고 대답해요.\n- 미리, 유리, 채리를 부르면 하는 반응이 하나씩 늘었어요.\n- 캣타워 기둥을 긁고, 더 부드럽게 오르내려요.\n- 코를 누르면 이마를 내밀어 인사해요.\n- 기지개와 몸 털기를 새 모습으로 바꿨어요.\n- 물그릇과 간식이 작업표시줄에 가려지지 않아요.\n- 리모컨을 새로 정리했어요. 모서리를 끌면 크기가 바뀌어요.\n- 우클릭 메뉴에서 꾸리 크기를 바로 조절할 수 있어요."};
 function showRelease(release,verified){
  const version=release.tag_name.split('-setup.')[0];
  const date=new Date(release.published_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
